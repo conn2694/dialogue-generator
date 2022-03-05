@@ -1,0 +1,212 @@
+{
+	"data": {
+		"move": {
+			"initial": "move",
+			"pageCount": 5,
+			"move": {
+				"content": [
+					"Normal Position",
+					{
+						"divert": "move 0",
+						"previous": "",
+						"options": [
+							"",
+							"",
+							""
+						],
+						"settings": [
+							{
+								"mark": 0,
+								"amp": 5,
+								"sound": "1",
+								"portraits": {
+									"Lt 1": {
+										"character": "Joshua",
+										"face": "josh_1.png",
+										"enterType": "right",
+										"position": 2
+									}
+								}
+							},
+							{
+								"mark": 7,
+								"sound": "1",
+								"portraits": {
+									"Lt 1": {
+										"character": "Joshua",
+										"face": "josh_1.png",
+										"position": 2
+									}
+								},
+								"sfx": "lazer",
+								"prompt": true,
+								"pic": "doodle"
+							}
+						]
+					}
+				]
+			},
+			"move 0": {
+				"content": [
+					"Second Position",
+					{
+						"divert": "move 1",
+						"previous": "move",
+						"options": [
+							"",
+							"",
+							""
+						],
+						"settings": [
+							{
+								"mark": 0,
+								"sound": "1",
+								"portraits": {
+									"Lt 1": {
+										"character": "Joshua",
+										"face": "josh_1.png",
+										"position": 5
+									}
+								}
+							}
+						]
+					}
+				]
+			},
+			"move 1": {
+				"content": [
+					"Hmmm... I should go check that out",
+					{
+						"divert": "move 2",
+						"previous": "move 0",
+						"options": [
+							"",
+							"",
+							""
+						],
+						"settings": [
+							{
+								"mark": 0,
+								"sound": "1",
+								"portraits": {
+									"Lt 1": {
+										"character": "Joshua",
+										"face": "josh_1.png",
+										"position": 30
+									}
+								}
+							},
+							{
+								"mark": 8,
+								"sound": "1",
+								"pause": 0.31,
+								"portraits": {
+									"Lt 1": {
+										"character": "Joshua",
+										"face": "josh_1.png",
+										"position": 30,
+										"leaveType": "right"
+									}
+								}
+							}
+						]
+					}
+				]
+			},
+			"move 2": {
+				"content": [
+					"Coming back in to the center for a monologue",
+					{
+						"divert": "move 3",
+						"previous": "move 1",
+						"options": [
+							"",
+							"",
+							""
+						],
+						"settings": [
+							{
+								"mark": 0,
+								"sound": "1",
+								"portraits": {
+									"Lt 1": {
+										"character": "Joshua",
+										"face": "josh_1.png",
+										"position": 16
+									}
+								}
+							}
+						]
+					}
+				]
+			},
+			"move 3": {
+				"content": [
+					"Excuse me!\\nThe kid asked for no pickes!",
+					{
+						"name": "Det. Arie",
+						"divert": "",
+						"previous": "move 2",
+						"options": [
+							"",
+							"",
+							""
+						],
+						"settings": [
+							{
+								"mark": 0,
+								"sound": "1",
+								"portraits": {
+									"Lt 1": {
+										"character": "Joshua",
+										"face": "josh_1.png",
+										"position": 16
+									},
+									"Lt 2": {
+										"character": "Mark",
+										"face": "m.png",
+										"position": 8,
+										"shocked": true,
+										"enterType": "right"
+									},
+									"Rt 2": {
+										"character": "Joshua",
+										"face": "j.png",
+										"position": 2,
+										"enterType": "right"
+									}
+								},
+								"shock": true
+							},
+							{
+								"mark": 11,
+								"sound": "1",
+								"portraits": {
+									"Lt 1": {
+										"character": "Joshua",
+										"face": "josh_1.png",
+										"position": 24,
+										"leaveType": "right"
+									},
+									"Lt 2": {
+										"character": "Mark",
+										"face": "m.png",
+										"position": 10,
+										"leaveType": "right"
+									},
+									"Rt 2": {
+										"character": "Joshua",
+										"face": "j.png",
+										"position": 2,
+										"leaveType": "left"
+									}
+								},
+								"pause": 0.54
+							}
+						]
+					}
+				]
+			}
+		}
+	}
+}

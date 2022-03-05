@@ -1,0 +1,38 @@
+{
+	"data": {
+		"test": {
+			"initial": "test",
+			"pageCount": 0,
+			"test": {
+				"content": [
+					"now",
+					{
+						"divert": "",
+						"previous": "",
+						"options": [
+							"",
+							"",
+							""
+						],
+						"settings": [
+							{
+								"mark": 0,
+								"sound": "02_fluttery",
+								"portraits": {
+									"Lt 1": {
+										"character": "Joshua",
+										"face": "j.png",
+										"position": 13,
+										"enterType": "right",
+										"leaveType": "left",
+										"speed": 0.7
+									}
+								}
+							}
+						]
+					}
+				]
+			}
+		}
+	}
+}

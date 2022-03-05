@@ -1,0 +1,345 @@
+{
+	"data": {
+		"test": {
+			"initial": "test",
+			"pageCount": 16,
+			"test": {
+				"content": [
+					"SAVING NOW all I know how to do is write some dumb\\nnow now",
+					{
+						"name": "Michelle",
+						"divert": "test 0",
+						"previous": "",
+						"options": [
+							"This is a longer dialogue option",
+							"naa",
+							"third option"
+						],
+						"settings": [
+							{
+								"mark": 0,
+								"amp": 0.85,
+								"sound": "02_fluttery",
+								"portraits": {
+									"Lt 1": {
+										"character": "Joshua",
+										"face": "j.png",
+										"flipped": true,
+										"enterType": "left",
+										"position": 28,
+										"speed": 0.2
+									},
+									"Lt 2": {
+										"character": "Joshua",
+										"face": "josh_1.png",
+										"flipped": true,
+										"enterType": "left",
+										"position": 3,
+										"speed": 0.2
+									}
+								},
+								"wave": 17,
+								"pi": 3.29,
+								"color": "fa744a"
+							}
+						]
+					},
+					{
+						"option": "This is a longer dialogue option",
+						"linkpath": "test op1 7"
+					},
+					{
+						"option": "naa",
+						"linkpath": "test op2 6"
+					},
+					{
+						"option": "third option",
+						"linkpath": "test op3 8"
+					}
+				]
+			},
+			"test 0": {
+				"content": [
+					"page 2",
+					{
+						"divert": "test 1",
+						"previous": "test",
+						"options": [
+							"",
+							"",
+							""
+						],
+						"settings": [
+							{
+								"mark": 0,
+								"sound": "02_fluttery",
+								"portraits": {
+
+								},
+								"amp": 1.8,
+								"wave": 26.5,
+								"pi": 2.5
+							}
+						]
+					}
+				]
+			},
+			"test 1": {
+				"content": [
+					"thanks doc",
+					{
+						"narrator": {
+
+						},
+						"divert": "",
+						"previous": "test 0",
+						"options": [
+							"",
+							"",
+							""
+						],
+						"settings": [
+							{
+								"mark": 0,
+								"sound": "01_gruff",
+								"portraits": {
+
+								},
+								"speed": 0.18,
+								"color": "55ff22"
+							},
+							{
+								"mark": 7,
+								"sound": "02_fluttery",
+								"portraits": {
+									"Lt 1": {
+										"character": "Joshua",
+										"face": "josh_1.png",
+										"position": 16,
+										"leaveType": "left",
+										"enterType": "right"
+									}
+								},
+								"wave": 31,
+								"pi": 4.48,
+								"color": "ff00aa",
+								"speed": 0.07
+							}
+						]
+					}
+				]
+			},
+			"test op2 6": {
+				"content": [
+					"testing box 2",
+					{
+						"divert": "test 0",
+						"previous": "test",
+						"options": [
+							"",
+							"",
+							""
+						],
+						"settings": [
+							{
+								"mark": 0,
+								"speed": 0.08,
+								"sound": "2",
+								"portraits": {
+									"Lt 1": {
+										"character": "Joshua",
+										"face": "josh_1.png",
+										"position": 20,
+										"speed": 0.2,
+										"layer": 1,
+										"enterType": "left"
+									},
+									"Lt 2": {
+										"character": "Joshua",
+										"face": "j.png",
+										"position": 7,
+										"leaveType": "left",
+										"enterType": "left"
+									}
+								}
+							}
+						]
+					}
+				]
+			},
+			"test op1 7": {
+				"content": [
+					"Testing only one option",
+					{
+						"narrator": {
+
+						},
+						"divert": "test 14",
+						"previous": "test",
+						"options": [
+							"Option 1",
+							"",
+							""
+						],
+						"settings": [
+							{
+								"mark": 0,
+								"sound": "02_fluttery",
+								"portraits": {
+									"Lt 1": {
+										"character": "Joshua",
+										"face": "josh_1.png",
+										"position": 23,
+										"speed": 0.2,
+										"shocked": true,
+										"layer": 1
+									},
+									"Lt 2": {
+										"character": "Joshua",
+										"face": "j.png",
+										"position": 7,
+										"leaveType": "left"
+									}
+								},
+								"shock": true
+							}
+						]
+					},
+					{
+						"option": "Option 1",
+						"linkpath": "test op1 9"
+					}
+				]
+			},
+			"test op3 8": {
+				"content": [
+					"testing three",
+					{
+						"divert": "test 0",
+						"previous": "test",
+						"options": [
+							"",
+							"",
+							""
+						],
+						"settings": [
+							{
+								"mark": 0,
+								"speed": 0.02,
+								"sound": "02_fluttery",
+								"portraits": {
+									"Lt 1": {
+										"character": "Joshua",
+										"face": "j.png",
+										"flipped": true,
+										"enterType": "left",
+										"position": 28,
+										"speed": 0.2
+									},
+									"Lt 2": {
+										"character": "Joshua",
+										"face": "josh_1.png",
+										"flipped": true,
+										"enterType": "left",
+										"position": 3,
+										"speed": 0.2
+									}
+								}
+							}
+						]
+					}
+				]
+			},
+			"test op1 9": {
+				"content": [
+					"Testing two boxes",
+					{
+						"divert": "test 14",
+						"previous": "test op1 7",
+						"options": [
+							"",
+							"",
+							""
+						],
+						"settings": [
+							{
+								"mark": 0,
+								"sound": "02_fluttery",
+								"portraits": {
+									"Lt 1": {
+										"character": "Joshua",
+										"face": "josh_1.png",
+										"position": 23,
+										"speed": 0.2,
+										"shocked": true,
+										"layer": 1
+									}
+								}
+							}
+						]
+					}
+				]
+			},
+			"test 14": {
+				"content": [
+					" ",
+					{
+						"divert": "test 0",
+						"previous": "test op1 7",
+						"options": [
+							"test break",
+							"welp",
+							""
+						],
+						"settings": [
+							{
+								"mark": 0,
+								"sound": "02_fluttery",
+								"portraits": {
+									"Lt 1": {
+										"character": "Joshua",
+										"face": "josh_1.png",
+										"position": 23,
+										"speed": 0.2,
+										"shocked": true,
+										"layer": 1,
+										"leaveType": "left"
+									}
+								},
+								"shock": true
+							}
+						]
+					}
+				]
+			}
+		},
+		"newobj": {
+			"initial": "newobj",
+			"pageCount": 0,
+			"newobj": {
+				"content": [
+					"testing new object",
+					{
+						"narrator": true,
+						"divert": "",
+						"previous": "",
+						"options": [
+							"",
+							"",
+							""
+						],
+						"settings": [
+							{
+								"mark": 0,
+								"sound": "1",
+								"portraits": {
+
+								}
+							}
+						]
+					}
+				]
+			}
+		}
+	}
+}

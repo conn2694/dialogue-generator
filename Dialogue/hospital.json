@@ -1,0 +1,125 @@
+{
+	"data": {
+		"josh": {
+			"initial": "josh",
+			"pageCount": 0,
+			"josh": {
+				"content": [
+					"testing this out now there\\'s a marker",
+					{
+						"name": "",
+						"note": "",
+						"narrator": "",
+						"centered": "",
+						"cutoff": "interupt",
+						"divert": "",
+						"previous": "",
+						"options": [
+							"",
+							"",
+							""
+						],
+						"settings": [
+							{
+								"mark": 0,
+								"pi": 1,
+								"wave": 0,
+								"amp": 0,
+								"color": "ffffff",
+								"speed": 0.01,
+								"chars": 1,
+								"sound": "1",
+								"pause": 0,
+								"portraits": {
+									"Lt 1": {
+										"character": "N/A",
+										"face": "N/A",
+										"flipped": false,
+										"shocked": false,
+										"dimmed": false,
+										"leaveType": "stay"
+									},
+									"Lt 2": {
+										"character": "N/A",
+										"face": "N/A",
+										"flipped": false,
+										"shocked": false,
+										"dimmed": false,
+										"leaveType": "stay"
+									},
+									"Rt 1": {
+										"character": "N/A",
+										"face": "N/A",
+										"flipped": false,
+										"shocked": false,
+										"dimmed": false,
+										"leaveType": "stay"
+									},
+									"Rt 2": {
+										"character": "N/A",
+										"face": "N/A",
+										"flipped": false,
+										"shocked": false,
+										"dimmed": false,
+										"leaveType": "stay"
+									}
+								},
+								"sfx": "None",
+								"shock": false,
+								"dim": false
+							},
+							{
+								"mark": 17,
+								"pi": 1,
+								"wave": 0,
+								"amp": 0,
+								"color": "ffffff",
+								"speed": 0.01,
+								"chars": 1,
+								"sound": "1",
+								"pause": 0,
+								"portraits": {
+									"Lt 1": {
+										"character": "N/A",
+										"face": "N/A",
+										"flipped": false,
+										"shocked": false,
+										"dimmed": false,
+										"leaveType": "stay"
+									},
+									"Lt 2": {
+										"character": "N/A",
+										"face": "N/A",
+										"flipped": false,
+										"shocked": false,
+										"dimmed": false,
+										"leaveType": "stay"
+									},
+									"Rt 1": {
+										"character": "N/A",
+										"face": "N/A",
+										"flipped": false,
+										"shocked": false,
+										"dimmed": false,
+										"leaveType": "stay"
+									},
+									"Rt 2": {
+										"character": "N/A",
+										"face": "N/A",
+										"flipped": false,
+										"shocked": false,
+										"dimmed": false,
+										"leaveType": "stay"
+									}
+								},
+								"shock": false,
+								"dim": false,
+								"sfx": "None"
+							}
+						]
+					}
+				]
+			}
+		}
+	}
+}

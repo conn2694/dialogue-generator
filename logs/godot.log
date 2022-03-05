@@ -1,0 +1,12 @@
+Godot Engine v3.2.3.stable.mono.official - https://godotengine.org
+OpenGL ES 3.0 Renderer: Quadro RTX 4000/PCIe/SSE2
+ 
+Mono: Log file is: 'C:\Users\user\AppData\Roaming/Godot/mono/mono_logs/2021_07_04 13.44.03 (18628).txt'
+page is constructed
+page is initialized
+**ERROR**: Index (int)p_align = 10 is out of bounds (4 = 4).
+   At: scene/gui/line_edit.cpp:598:set_align() - Index (int)p_align = 10 is out of bounds (4 = 4).
+**ERROR**: Index (int)p_align = 10 is out of bounds (4 = 4).
+   At: scene/gui/line_edit.cpp:598:set_align() - Index (int)p_align = 10 is out of bounds (4 = 4).
+okay
+saving portraits
