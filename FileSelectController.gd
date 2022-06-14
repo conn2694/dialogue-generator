@@ -222,3 +222,7 @@ func _on_CurrentFile_item_selected(index):
 	
 		
 		
+
+# move _on_CurrentFile_item_selected logic down here and adjust it to the string parameter it will now take
+func _on_FileDialog_file_selected(path):
+	print(path)
