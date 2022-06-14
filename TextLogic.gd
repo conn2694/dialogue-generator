@@ -539,6 +539,8 @@ func _draw():
 			else:
 				charLen.append(Vector2(backToBeginning * (dynamicFont.size * 0.375) - textSpace + choicePosition.x + textDist-1,
 			textBreak + choicePosition.y))
+		
+
 
 	if (visibleText == get_node("..").totalLetters):
 		get_node("cursor").position = charLen[get_node("..").currLetter]
@@ -547,7 +549,7 @@ func _draw():
 		for i in range(get_node("..").markerList.size()-1):
 			get_node("Markers").get_child(i).position = charLen[get_node("..").markerList[i+1]["mark"]]
 
-
+	#print(charLen)
 
 func update_text():
 	currDialogue = get_node("..").currDia
