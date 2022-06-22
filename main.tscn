@@ -1,4 +1,4 @@
-[gd_scene load_steps=88 format=2]
+[gd_scene load_steps=89 format=2]
 
 [ext_resource path="res://main.gd" type="Script" id=1]
 [ext_resource path="res://Text Boxes/textBoxBlackBox.png" type="Texture" id=2]
@@ -81,6 +81,7 @@
 [ext_resource path="res://theme/narration_normal_wipe_button_on.png" type="Texture" id=79]
 [ext_resource path="res://theme/interupt_button_on.png" type="Texture" id=80]
 [ext_resource path="res://FileDialogSelection.gd" type="Script" id=81]
+[ext_resource path="res://Confirm Delete object.gd" type="Script" id=82]
 
 [sub_resource type="SpriteFrames" id=1]
 animations = [ {
@@ -250,7 +251,6 @@ __meta__ = {
 [node name="cursor" type="AnimatedSprite" parent="TextDrawer"]
 z_index = 1
 frames = SubResource( 1 )
-frame = 1
 playing = true
 centered = false
 offset = Vector2( 0, -10 )
@@ -898,6 +898,17 @@ text = "Delete"
 __meta__ = {
 "_edit_use_anchors_": false
 }
+
+[node name="Confirm Delete" type="ConfirmationDialog" parent="Object/Delete"]
+visible = true
+margin_right = 200.0
+margin_bottom = 70.0
+window_title = "Delete Object?"
+dialog_text = "Are you sure you want to delete
+this oject? Every bit of dialogue
+within the object will be permenantly
+removed with it."
+script = ExtResource( 82 )
 
 [node name="Label" type="Label" parent="Object"]
 margin_left = -1.52588e-05
@@ -2200,6 +2211,8 @@ __meta__ = {
 [connection signal="pressed" from="Options/Option3/NextOp3" to="Page" method="_on_NextOp3_pressed"]
 [connection signal="item_selected" from="Object/CurrentObject" to="Object" method="_on_CurrentObject_item_selected"]
 [connection signal="pressed" from="Object/New" to="Object/CreateObject" method="_on_New_pressed"]
+[connection signal="pressed" from="Object/Delete" to="Object/Delete/Confirm Delete" method="_on_Delete_pressed"]
+[connection signal="confirmed" from="Object/Delete/Confirm Delete" to="Object" method="_on_Confirm_Delete_confirmed"]
 [connection signal="confirmed" from="Object/CreateObject" to="Object" method="_on_CreateObject_confirmed"]
 [connection signal="text_changed" from="Object/CreateObject/Container/LineEdit" to="Object/CreateObject" method="_on_LineEdit_text_changed"]
 [connection signal="toggled" from="Object/CreateObject/Container/Iterating" to="Object/CreateObject" method="_on_Iterating_toggled"]

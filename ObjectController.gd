@@ -79,3 +79,32 @@ func _on_CurrentObject_item_selected(index):
 
 func getCurrentObject():
 	return get_node("CurrentObject").get_item_text(get_node("CurrentObject").selected)
+
+
+
+func _on_Confirm_Delete_confirmed():
+	var objToDeDeleted = getCurrentObject()
+	var objIndex = get_node("CurrentObject").selected
+	var objToSwitchTo = get_node("CurrentObject").selected
+	var id = 0
+	while (get_node("CurrentObject").get_item_text(id) != ""):
+		id += 1
+	print("id is: ", id)
+	if (id == 1): return # if this is the only one, don't delete it and return
+	
+	# if it's the first object, switch to the next one, if not, switch to the previous object in the list
+	if (get_node("CurrentObject").selected > 0):
+		objToSwitchTo = get_node("CurrentObject").selected - 1
+	else:
+		objToSwitchTo = get_node("CurrentObject").selected + 1
+	
+	# delete the data itself
+	get_node("../Page/Pages/" + objToDeDeleted).queue_free()
+	
+
+	# switch over
+	get_node("CurrentObject").select(objToSwitchTo)
+	_on_CurrentObject_item_selected(objToSwitchTo)
+	
+	# delete the item on the list
+	get_node("CurrentObject").remove_item(objIndex)
