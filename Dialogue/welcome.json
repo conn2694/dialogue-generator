@@ -1,0 +1,154 @@
+{
+	"data": {
+		"okay": {
+			"initial": "okay",
+			"pageCount": 0,
+			"okay": {
+				"content": [
+					"wow",
+					{
+						"divert": "",
+						"previous": "",
+						"options": [
+							"",
+							"",
+							""
+						],
+						"settings": [
+							{
+								"mark": 0,
+								"pi": 1,
+								"wave": 0,
+								"amp": 0,
+								"color": "ffffff",
+								"speed": 0.01,
+								"chars": 1,
+								"sound": "#0cowbell_01",
+								"pause": 0,
+								"portraits": {
+									"Lt 1": {
+										"character": "N/A",
+										"face": "N/A",
+										"flipped": false,
+										"shocked": false,
+										"dimmed": false,
+										"leaveType": "stay",
+										"position": 2
+									},
+									"Lt 2": {
+										"character": "N/A",
+										"face": "N/A",
+										"flipped": false,
+										"shocked": false,
+										"dimmed": false,
+										"leaveType": "stay",
+										"position": 16
+									},
+									"Rt 1": {
+										"character": "N/A",
+										"face": "N/A",
+										"flipped": false,
+										"shocked": false,
+										"dimmed": false,
+										"leaveType": "stay",
+										"position": 30
+									},
+									"Rt 2": {
+										"character": "N/A",
+										"face": "N/A",
+										"flipped": false,
+										"shocked": false,
+										"dimmed": false,
+										"leaveType": "stay",
+										"position": 27
+									}
+								},
+								"shock": false,
+								"dim": false,
+								"sfx": "None"
+							}
+						]
+					}
+				]
+			}
+		},
+		"test": {
+			"initial": "test",
+			"pageCount": 0,
+			"test": {
+				"content": [
+					"test",
+					{
+						"name": "",
+						"note": "",
+						"narrator": false,
+						"centered": false,
+						"cutoff": "normal",
+						"divert": "",
+						"previous": "",
+						"options": [
+							"",
+							"",
+							""
+						],
+						"settings": [
+							{
+								"mark": 0,
+								"pi": 1,
+								"wave": 0,
+								"amp": 0,
+								"color": "ffffffff",
+								"speed": 0.01,
+								"chars": 1,
+								"sound": "#0cowbell_01",
+								"pause": 0,
+								"portraits": {
+									"Lt 1": {
+										"character": "N/A",
+										"face": "N/A",
+										"flipped": false,
+										"shocked": false,
+										"dimmed": false,
+										"leaveType": "stay",
+										"position": 2
+									},
+									"Lt 2": {
+										"character": "N/A",
+										"face": "N/A",
+										"flipped": false,
+										"shocked": false,
+										"dimmed": false,
+										"leaveType": "stay",
+										"position": 2
+									},
+									"Rt 1": {
+										"character": "N/A",
+										"face": "N/A",
+										"flipped": false,
+										"shocked": false,
+										"dimmed": false,
+										"leaveType": "stay",
+										"position": 2
+									},
+									"Rt 2": {
+										"character": "N/A",
+										"face": "N/A",
+										"flipped": false,
+										"shocked": false,
+										"dimmed": false,
+										"leaveType": "stay",
+										"position": 2
+
+									}
+								},
+								"sfx": "None",
+								"shock": false,
+								"dim": false
+							}
+						]
+					}
+				]
+			}
+		}
+	}
+}

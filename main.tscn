@@ -1089,7 +1089,6 @@ window_title = "Open a File"
 mode = 0
 access = 2
 filters = PoolStringArray( "*.json ; JSON files" )
-current_file = "#alll.json"
 script = ExtResource( 81 )
 __meta__ = {
 "_edit_use_anchors_": false

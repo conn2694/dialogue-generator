@@ -6,7 +6,7 @@ var objScene = preload("res://object.tscn")
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
-	_on_CurrentFile_item_selected(0)
+	_on_FileDialog_file_selected(get_node("FileDialog").current_dir + "/welcome.json")
 
 func initMarker():
 	var markerArray = []
@@ -100,7 +100,7 @@ func saveFile(fileName, data):
 	
 func loadFile(fileName):
 	var file = File.new()
-	file.open("Dialogue/" + fileName + ".json", File.READ)
+	file.open(fileName, File.READ)
 	var content = file.get_as_text()
 	file.close()
 	return content
@@ -226,3 +226,77 @@ func _on_CurrentFile_item_selected(index):
 # move _on_CurrentFile_item_selected logic down here and adjust it to the string parameter it will now take
 func _on_FileDialog_file_selected(path):
 	print(path)
+	
+	# Get ready, save the page
+	get_node("../Page").buttonPressed = true
+	get_node("../Page").currentPage.savePage()
+	
+	# Make sure to save the file before switching
+	#_on_Save_pressed()
+	
+	# Clear all the objects
+	for i in get_node("../Page/Pages").get_children():
+		i.free()
+	get_node("../Object/CurrentObject").clear()
+	
+	#while (get_node("../Page/Pages").get_child_count() > 0):
+	#	pass
+	
+	# Read from file
+	var fileName = path
+	var data = JSON.parse(loadFile(fileName)).result
+	
+	# go through every object
+	var objCount = 0 
+	var pageCount = 0
+	for i in range(data.values()[0].size()):
+		# create object
+		pageCount = 0
+		var pageFolder = objScene.instance()
+		pageFolder.name = data.values()[0].keys()[i]
+		pageFolder.initial = data.values()[0].values()[i]["initial"]
+		pageFolder.pageCount = data.values()[0].values()[i]["pageCount"]
+		get_node("../Page/Pages").add_child(pageFolder)
+		get_node("../Object/CurrentObject").add_item(pageFolder.name)
+		
+		#create pages for the object
+		for j in range(2, data.values()[0].values()[i].values().size()):
+			var pageInstance = pageScene.instance()
+			var pageName = data.values()[0].values()[i].keys()[j]
+			get_node("../Page/Pages/" + pageFolder.name).add_child(pageInstance)
+			# Make sure the page is loaded and initialized before we start writing to it
+			while (!get_node("../Page/Pages/" + pageFolder.name + "/Node").ready):
+				pass
+			pageInstance.name = pageName
+			pageInstance.divert = data.values()[0].values()[i].values()[j]["content"][1]["divert"]
+			pageInstance.previous = data.values()[0].values()[i].values()[j]["content"][1]["previous"]
+			
+			# fill up the options
+			if (data.values()[0].values()[i].values()[j]["content"].size() > 2):
+
+				for k in range(2, data.values()[0].values()[i].values()[j]["content"].size()):
+					if (k == 2):
+						pageInstance.option1 = data.values()[0].values()[i].values()[j]["content"][k]["linkpath"]
+					if (k == 3):
+						pageInstance.option2 = data.values()[0].values()[i].values()[j]["content"][k]["linkpath"]
+					if (k == 4):
+						pageInstance.option3 = data.values()[0].values()[i].values()[j]["content"][k]["linkpath"]
+			
+			pageInstance.info = data.values()[0].values()[i].values()[j]
+
+			pageCount += 1
+		while (get_node("../Page/Pages/" + pageFolder.name).get_child_count() < pageCount):
+			pass
+	# wait for them all to load
+
+	
+	# switch to the first value
+	var initObj = get_node("../Page/Pages").get_child(0)
+	var initPage = get_node("../Page/Pages/" + initObj.name + "/" + initObj.initial)
+	get_node("../Page").currObject = initObj.name
+	get_node("../Page").currentPage = initPage
+	get_node("../Page").checkButtons()
+	get_node("../Page").updateControls()
+	get_node("../Page").unfocus()
+	get_node("../Page/CurrentPage").text = "pg 1"
+	get_node("../Page").buttonPressed = false

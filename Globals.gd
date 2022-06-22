@@ -9,6 +9,7 @@ var SOUND_PATH
 var MUSIC_PATH
 var PICTURE_PATH
 var BG_PATH
+var DIA_PATH
 
 # Called when the node enters the scene tree for the first time.
 func _init():
@@ -17,6 +18,7 @@ func _init():
 	MUSIC_PATH = loadPath("musicpath.txt")
 	PICTURE_PATH = loadPath("picpath.txt")
 	BG_PATH = loadPath("bgpath.txt")
+	DIA_PATH = loadPath("dialogue.txt")
 	
 func loadPath(path):
 	var file = File.new()
