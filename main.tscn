@@ -1,4 +1,4 @@
-[gd_scene load_steps=89 format=2]
+[gd_scene load_steps=90 format=2]
 
 [ext_resource path="res://main.gd" type="Script" id=1]
 [ext_resource path="res://Text Boxes/textBoxBlackBox.png" type="Texture" id=2]
@@ -82,6 +82,7 @@
 [ext_resource path="res://theme/interupt_button_on.png" type="Texture" id=80]
 [ext_resource path="res://FileDialogSelection.gd" type="Script" id=81]
 [ext_resource path="res://Confirm Delete object.gd" type="Script" id=82]
+[ext_resource path="res://SaveDialog.gd" type="Script" id=83]
 
 [sub_resource type="SpriteFrames" id=1]
 animations = [ {
@@ -900,7 +901,6 @@ __meta__ = {
 }
 
 [node name="Confirm Delete" type="ConfirmationDialog" parent="Object/Delete"]
-visible = true
 margin_right = 200.0
 margin_bottom = 70.0
 window_title = "Delete Object?"
@@ -1039,9 +1039,11 @@ text = "File"
 align = 1
 
 [node name="CreateFile" type="ConfirmationDialog" parent="File Select"]
-margin_top = 60.0
-margin_right = 200.0
-margin_bottom = 166.0
+visible = true
+margin_left = 100.0
+margin_top = 62.0
+margin_right = 332.0
+margin_bottom = 208.0
 rect_min_size = Vector2( 200, 100 )
 window_title = "Create New Object"
 script = ExtResource( 36 )
@@ -1052,8 +1054,8 @@ __meta__ = {
 [node name="Container" type="Control" parent="File Select/CreateFile"]
 margin_left = 8.0
 margin_top = 8.0
-margin_right = 192.0
-margin_bottom = 77.0
+margin_right = 224.0
+margin_bottom = 117.0
 
 [node name="File Name" type="LineEdit" parent="File Select/CreateFile/Container"]
 margin_left = 1.0
@@ -1090,6 +1092,37 @@ margin_top = 41.0
 margin_right = 68.0
 margin_bottom = 54.0
 text = "Object Name:"
+
+[node name="ChangeFileLocation" type="Button" parent="File Select/CreateFile/Container"]
+margin_left = 1.0
+margin_top = 78.0
+margin_right = 112.0
+margin_bottom = 91.0
+text = "Change File Location"
+
+[node name="Label3" type="Label" parent="File Select/CreateFile/Container"]
+margin_left = 1.0
+margin_top = 92.0
+margin_right = 184.0
+margin_bottom = 105.0
+clip_text = true
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="FolderSelect" type="FileDialog" parent="File Select/CreateFile"]
+margin_left = 8.0
+margin_top = 8.0
+margin_right = 224.0
+margin_bottom = 117.0
+window_title = "Open a Directory"
+mode = 2
+access = 2
+filters = PoolStringArray( "*.json ; JSON files" )
+script = ExtResource( 83 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
 
 [node name="FileDialog" type="FileDialog" parent="File Select"]
 margin_left = 98.0
@@ -2224,6 +2257,8 @@ __meta__ = {
 [connection signal="confirmed" from="File Select/CreateFile" to="File Select" method="_on_CreateFile_confirmed"]
 [connection signal="text_changed" from="File Select/CreateFile/Container/File Name" to="File Select/CreateFile" method="_on_File_Name_text_changed"]
 [connection signal="text_changed" from="File Select/CreateFile/Container/Object Name" to="File Select/CreateFile" method="_on_Object_Name_text_changed"]
+[connection signal="pressed" from="File Select/CreateFile/Container/ChangeFileLocation" to="File Select/CreateFile/FolderSelect" method="_on_ChangeFileLocation_pressed"]
+[connection signal="dir_selected" from="File Select/CreateFile/FolderSelect" to="File Select/CreateFile" method="_on_FolderSelect_dir_selected"]
 [connection signal="file_selected" from="File Select/FileDialog" to="File Select" method="_on_FileDialog_file_selected"]
 [connection signal="toggled" from="Box Controls/Narration" to="Box Controls" method="_on_Narration_toggled"]
 [connection signal="toggled" from="Box Controls/Narration/Continue Normal" to="Box Controls/Narration" method="_on_Continue_Normal_toggled"]

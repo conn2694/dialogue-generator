@@ -2,11 +2,14 @@ extends Control
 
 var pageScene = preload("res://page.tscn") #preload to have it right away
 var objScene = preload("res://object.tscn")
-
+export var currentDirectory = "" # keeps track of what directory our current file is in
+export var currentFile = "" # keeps track of the current file name
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	_on_FileDialog_file_selected(get_node("FileDialog").current_dir + "/welcome.json")
+	currentDirectory = get_node("FileDialog").current_dir
+	currentFile = "welcome"
 
 func initMarker():
 	var markerArray = []
@@ -53,6 +56,7 @@ func _on_CreateFile_confirmed():
 	# make a small template here to save into the file with object we chose being
 	
 	var objName = get_node("CreateFile/Container/Object Name").text
+	var directory = get_node("CreateFile/Container/Label3").text
 
 	
 	# make object in file
@@ -68,17 +72,14 @@ func _on_CreateFile_confirmed():
 		"data": object
 	}
 	
-	saveFile(get_node("CreateFile/Container/File Name").text, JSON.print(data, "\t"))
-	
-	get_node("CurrentFile").add_item(get_node("CreateFile/Container/File Name").text)
-	
-	var id = 0
-	while (get_node("CurrentFile").get_item_text(id) != ""):
-		if (get_node("CurrentFile").get_item_text(id) == get_node("CreateFile/Container/File Name").text):
-			get_node("CurrentFile").select(id)
-			_on_CurrentFile_item_selected(id)
-			break
-		id += 1
+	saveFile(get_node("CreateFile/Container/File Name").text, JSON.print(data, "\t"), directory)
+	currentFile = get_node("CreateFile/Container/File Name").text
+	currentDirectory = directory
+
+	loadPages(currentDirectory + "/" + currentFile + ".json")
+
+
+
 		
 
 	
@@ -86,13 +87,14 @@ func _on_CreateFile_confirmed():
 	# switch to the new file after and create the object the player wrote down
 
 
-func saveFile(fileName, data):
-	
-	var dir = Directory.new()
-	dir.copy("Dialogue/" + fileName + ".json", "Dialogue/#" + fileName + ".json")
+func saveFile(fileName, data, dir):
+	currentDirectory = dir
+	print(dir, " ", fileName)
+	var directory = Directory.new()
+	directory.copy(dir + "/" + fileName + ".json", dir + "/" + "/#" + fileName + ".json")
 	
 	var file = File.new()
-	file.open("Dialogue/" + fileName + ".json", File.WRITE)
+	file.open(dir + "/" + fileName + ".json", File.WRITE)
 	file.store_string(data)
 	file.close()
 	
@@ -134,7 +136,7 @@ func _on_Save_pressed():
 	}
 
 	# save current file
-	saveFile(get_node("CurrentFile").get_item_text(get_node("CurrentFile").get_selected_id()), JSON.print(data, "\t"))
+	saveFile(currentFile, JSON.print(data, "\t"), currentDirectory)
 	
 	
 	for i in range (data.values()[0].size()):
@@ -225,8 +227,14 @@ func _on_CurrentFile_item_selected(index):
 
 # move _on_CurrentFile_item_selected logic down here and adjust it to the string parameter it will now take
 func _on_FileDialog_file_selected(path):
+	currentDirectory = get_node("FileDialog").current_dir
+	currentFile = get_node("FileDialog").current_file.rstrip(".json")
 	print(path)
+	loadPages(path)
+
 	
+func loadPages(path):
+
 	# Get ready, save the page
 	get_node("../Page").buttonPressed = true
 	get_node("../Page").currentPage.savePage()
@@ -239,8 +247,6 @@ func _on_FileDialog_file_selected(path):
 		i.free()
 	get_node("../Object/CurrentObject").clear()
 	
-	#while (get_node("../Page/Pages").get_child_count() > 0):
-	#	pass
 	
 	# Read from file
 	var fileName = path

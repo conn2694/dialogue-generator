@@ -42,3 +42,7 @@ func testOk():
 		self.get_ok().disabled = false
 	else:
 		self.get_ok().disabled = true 
+
+
+func _on_FolderSelect_dir_selected(dir):
+	get_node("Container/Label3").text = dir
