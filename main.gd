@@ -484,6 +484,7 @@ func unfocus_all():
 	get_node("Box Controls/Narration/Clear Normal").release_focus()
 	get_node("Box Controls/Narration/Continue Normal").release_focus()
 	get_node("BG/BG").release_focus()
+	get_node("File Select/LoadFile").release_focus()
 
 func newMarker():
 	var marker = {
