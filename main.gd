@@ -636,7 +636,7 @@ func triggerPreview(init=false):
 		get_node("TextDrawer/cursor").frame = 1
 		var loadPreview = preload("res://Text Box Preview/PreviewContainer.tscn").instance()
 		loadPreview.loadPreview(
-			"Dialogue/" + get_node("File Select/CurrentFile").getCurrentFile() + ".json",
+			get_node("File Select/FileDialog").current_path,
 			get_node("Object").getCurrentObject(),
 			get_node("Page").currentPage.name
 			)

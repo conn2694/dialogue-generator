@@ -1,4 +1,4 @@
-[gd_scene load_steps=90 format=2]
+[gd_scene load_steps=94 format=2]
 
 [ext_resource path="res://main.gd" type="Script" id=1]
 [ext_resource path="res://Text Boxes/textBoxBlackBox.png" type="Texture" id=2]
@@ -83,6 +83,10 @@
 [ext_resource path="res://FileDialogSelection.gd" type="Script" id=81]
 [ext_resource path="res://Confirm Delete object.gd" type="Script" id=82]
 [ext_resource path="res://SaveDialog.gd" type="Script" id=83]
+[ext_resource path="res://theme/bg_fade_in.png" type="Texture" id=84]
+[ext_resource path="res://theme/bg_fade_out.png" type="Texture" id=85]
+[ext_resource path="res://theme/bg_fade_in_on.png" type="Texture" id=86]
+[ext_resource path="res://theme/bg_fade_out_on.png" type="Texture" id=87]
 
 [sub_resource type="SpriteFrames" id=1]
 animations = [ {
@@ -252,7 +256,6 @@ __meta__ = {
 [node name="cursor" type="AnimatedSprite" parent="TextDrawer"]
 z_index = 1
 frames = SubResource( 1 )
-frame = 1
 playing = true
 centered = false
 offset = Vector2( 0, -10 )
@@ -2188,6 +2191,7 @@ theme = ExtResource( 5 )
 script = SubResource( 5 )
 __meta__ = {
 "_edit_group_": true,
+"_edit_lock_": true,
 "_edit_use_anchors_": false
 }
 
@@ -2205,6 +2209,38 @@ margin_top = 15.0
 margin_right = 79.0
 margin_bottom = 28.0
 script = SubResource( 6 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Fade In" type="TextureButton" parent="BG"]
+margin_top = 30.0
+margin_right = 13.0
+margin_bottom = 43.0
+texture_normal = ExtResource( 84 )
+texture_pressed = ExtResource( 86 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Fade Out" type="TextureButton" parent="BG"]
+margin_left = 15.0
+margin_top = 30.0
+margin_right = 28.0
+margin_bottom = 43.0
+texture_normal = ExtResource( 85 )
+texture_pressed = ExtResource( 87 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Shake" type="TextureButton" parent="BG"]
+margin_left = 30.0
+margin_top = 30.0
+margin_right = 43.0
+margin_bottom = 43.0
+texture_normal = ExtResource( 43 )
+texture_pressed = ExtResource( 42 )
 __meta__ = {
 "_edit_use_anchors_": false
 }

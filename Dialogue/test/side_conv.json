@@ -1,0 +1,240 @@
+{
+	"data": {
+		"-": {
+			"initial": "-",
+			"pageCount": 7,
+			"-": {
+				"content": [
+					"So what\\'s the deal between you two\\?",
+					{
+						"name": "Det. Arie",
+						"divert": "- 0",
+						"previous": "",
+						"options": [
+							"",
+							"",
+							""
+						],
+						"settings": [
+							{
+								"mark": 0,
+								"sound": "02_fluttery",
+								"portraits": {
+
+								}
+							},
+							{
+								"mark": 3,
+								"sound": "02_fluttery",
+								"portraits": {
+
+								},
+								"prompt": true
+							}
+						]
+					}
+				]
+			},
+			"- 0": {
+				"content": [
+					"What do you mean\\?",
+					{
+						"name": "Joshua",
+						"divert": "- 1",
+						"previous": "-",
+						"options": [
+							"",
+							"",
+							""
+						],
+						"settings": [
+							{
+								"mark": 0,
+								"sound": "02_fluttery",
+								"portraits": {
+
+								},
+								"prompt": true
+							}
+						]
+					}
+				]
+			},
+			"- 1": {
+				"content": [
+					"The way you look at her. (or don\\'t I guess)",
+					{
+						"name": "Det. Arie",
+						"divert": "- 2",
+						"previous": "- 0",
+						"options": [
+							"",
+							"",
+							""
+						],
+						"settings": [
+							{
+								"mark": 0,
+								"sound": "02_fluttery",
+								"portraits": {
+
+								},
+								"prompt": true
+							},
+							{
+								"mark": 25,
+								"sound": "02_fluttery",
+								"portraits": {
+
+								},
+								"prompt": true
+							}
+						]
+					}
+				]
+			},
+			"- 2": {
+				"content": [
+					"... I did something terrible.",
+					{
+						"name": "Joshua",
+						"divert": "- 3",
+						"previous": "- 1",
+						"options": [
+							"",
+							"",
+							""
+						],
+						"settings": [
+							{
+								"mark": 0,
+								"sound": "02_fluttery",
+								"portraits": {
+
+								},
+								"prompt": true,
+								"speed": 0.35
+							},
+							{
+								"mark": 4,
+								"sound": "02_fluttery",
+								"portraits": {
+
+								},
+								"prompt": true
+							}
+						]
+					}
+				]
+			},
+			"- 3": {
+				"content": [
+					"Come on, what was it\\?",
+					{
+						"name": "Det Arie",
+						"divert": "- 4",
+						"previous": "- 2",
+						"options": [
+							"",
+							"",
+							""
+						],
+						"settings": [
+							{
+								"mark": 0,
+								"sound": "02_fluttery",
+								"portraits": {
+
+								}
+							},
+							{
+								"mark": 9,
+								"sound": "02_fluttery",
+								"portraits": {
+
+								},
+								"prompt": true
+							}
+						]
+					}
+				]
+			},
+			"- 4": {
+				"content": [
+					"I nearly punched her in the face.",
+					{
+						"name": "Joshua",
+						"divert": "- 5",
+						"previous": "- 3",
+						"options": [
+							"",
+							"",
+							""
+						],
+						"settings": [
+							{
+								"mark": 0,
+								"sound": "02_fluttery",
+								"portraits": {
+
+								},
+								"prompt": true
+							}
+						]
+					}
+				]
+			},
+			"- 5": {
+				"content": [
+					"What the fuck is wrong with you\\?",
+					{
+						"name": "Det. Arie",
+						"divert": "- 6",
+						"previous": "- 4",
+						"options": [
+							"",
+							"",
+							""
+						],
+						"settings": [
+							{
+								"mark": 0,
+								"sound": "02_fluttery",
+								"portraits": {
+
+								},
+								"prompt": true
+							}
+						]
+					}
+				]
+			},
+			"- 6": {
+				"content": [
+					"...",
+					{
+						"name": "Joshua",
+						"divert": "",
+						"previous": "- 5",
+						"options": [
+							"",
+							"",
+							""
+						],
+						"settings": [
+							{
+								"mark": 0,
+								"sound": "02_fluttery",
+								"portraits": {
+
+								},
+								"prompt": true,
+								"speed": 0.35
+							}
+						]
+					}
+				]
+			}
+		}
+	}
+}

@@ -841,7 +841,8 @@ func newText(textFile, textPath, page):
 	# opens our json file for reading
 	var file = File.new()
 	file.open(textFile, File.READ)
-	
+	print("file is")
+	print(textFile)
 
 	pageText = parse_json(file.get_as_text())
 	
