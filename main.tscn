@@ -1,4 +1,4 @@
-[gd_scene load_steps=94 format=2]
+[gd_scene load_steps=96 format=2]
 
 [ext_resource path="res://main.gd" type="Script" id=1]
 [ext_resource path="res://Text Boxes/textBoxBlackBox.png" type="Texture" id=2]
@@ -87,6 +87,8 @@
 [ext_resource path="res://theme/bg_fade_out.png" type="Texture" id=85]
 [ext_resource path="res://theme/bg_fade_in_on.png" type="Texture" id=86]
 [ext_resource path="res://theme/bg_fade_out_on.png" type="Texture" id=87]
+[ext_resource path="res://theme/file_open_on.png" type="Texture" id=88]
+[ext_resource path="res://theme/file_open.png" type="Texture" id=89]
 
 [sub_resource type="SpriteFrames" id=1]
 animations = [ {
@@ -180,7 +182,11 @@ func dir_contents(path):
 script/source = "extends Control
 
 # name of the file
-var bg = \"None\"
+export var bg = \"None\"
+export var fadeIn = false
+export var fadeOut = false
+export var shake = false
+
 
 func _ready():
 	pass # Replace with function body.
@@ -188,6 +194,26 @@ func _ready():
 
 func _on_BG_item_selected(index):
 	bg = get_node(\"BG\").get_item_text(index)
+
+
+func _on_Open_File_pressed():
+	pass # Replace with function body.
+
+
+func _on_FileDialog_file_selected(path):
+	pass # Replace with function body.
+
+
+func _on_Shake_toggled(button_pressed):
+	pass # Replace with function body.
+
+
+func _on_Fade_Out_toggled(button_pressed):
+	pass # Replace with function body.
+
+
+func _on_Fade_In_toggled(button_pressed):
+	pass # Replace with function body.
 "
 
 [sub_resource type="GDScript" id=6]
@@ -2217,6 +2243,7 @@ __meta__ = {
 margin_top = 30.0
 margin_right = 13.0
 margin_bottom = 43.0
+toggle_mode = true
 texture_normal = ExtResource( 84 )
 texture_pressed = ExtResource( 86 )
 __meta__ = {
@@ -2228,6 +2255,7 @@ margin_left = 15.0
 margin_top = 30.0
 margin_right = 28.0
 margin_bottom = 43.0
+toggle_mode = true
 texture_normal = ExtResource( 85 )
 texture_pressed = ExtResource( 87 )
 __meta__ = {
@@ -2239,11 +2267,30 @@ margin_left = 30.0
 margin_top = 30.0
 margin_right = 43.0
 margin_bottom = 43.0
+toggle_mode = true
 texture_normal = ExtResource( 43 )
 texture_pressed = ExtResource( 42 )
 __meta__ = {
 "_edit_use_anchors_": false
 }
+
+[node name="Open File" type="TextureButton" parent="BG"]
+margin_left = 66.0
+margin_top = 30.0
+margin_right = 79.0
+margin_bottom = 43.0
+texture_normal = ExtResource( 89 )
+texture_pressed = ExtResource( 88 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="FileDialog" type="FileDialog" parent="BG/Open File"]
+margin_right = 216.0
+margin_bottom = 107.0
+window_title = "Open a File"
+mode = 0
+access = 2
 
 [connection signal="text_entered" from="Name box/TextEdit" to="Name box" method="_on_TextEdit_text_entered"]
 [connection signal="timeout" from="TextDrawer/cursor/Timer" to="." method="_on_Timer_timeout"]
@@ -2371,3 +2418,8 @@ __meta__ = {
 [connection signal="item_selected" from="Picture/Images" to="Picture" method="_on_Images_item_selected"]
 [connection signal="item_selected" from="Music/Songs" to="Music" method="_on_Songs_item_selected"]
 [connection signal="item_selected" from="BG/BG" to="BG" method="_on_BG_item_selected"]
+[connection signal="toggled" from="BG/Fade In" to="BG" method="_on_Fade_In_toggled"]
+[connection signal="toggled" from="BG/Fade Out" to="BG" method="_on_Fade_Out_toggled"]
+[connection signal="toggled" from="BG/Shake" to="BG" method="_on_Shake_toggled"]
+[connection signal="pressed" from="BG/Open File" to="BG" method="_on_Open_File_pressed"]
+[connection signal="file_selected" from="BG/Open File/FileDialog" to="BG" method="_on_FileDialog_file_selected"]
