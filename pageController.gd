@@ -326,6 +326,7 @@ func updateControls():
 		currentPage.info["content"][1]["note"] if currentPage.info["content"][1].has("note") else ""
 	)
 	get_node("../Note").checkIndicator()
+	get_node("../BG").updateControls(currentPage.info["content"][1]["background"] if currentPage.info["content"][1].has("background") else {})
 	get_node("../Options/Option1").text = currentPage.info["content"][1]["options"][0]
 	get_node("../Options/Option2").text = currentPage.info["content"][1]["options"][1]
 	get_node("../Options/Option3").text = currentPage.info["content"][1]["options"][2]

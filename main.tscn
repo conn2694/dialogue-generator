@@ -182,7 +182,7 @@ func dir_contents(path):
 script/source = "extends Control
 
 # name of the file
-export var bg = \"None\"
+export var source = \"None\"
 export var fadeIn = false
 export var fadeOut = false
 export var shake = false
@@ -193,11 +193,11 @@ func _ready():
 
 
 func _on_BG_item_selected(index):
-	bg = get_node(\"BG\").get_item_text(index)
+	source = get_node(\"BG\").get_item_text(index)
 
 
 func _on_Open_File_pressed():
-	pass # Replace with function body.
+	get_node(\"Open File/FileDialog\").popup_centered()
 
 
 func _on_FileDialog_file_selected(path):
@@ -205,15 +205,34 @@ func _on_FileDialog_file_selected(path):
 
 
 func _on_Shake_toggled(button_pressed):
-	pass # Replace with function body.
-
+	shake = button_pressed
 
 func _on_Fade_Out_toggled(button_pressed):
-	pass # Replace with function body.
+	fadeOut = button_pressed
 
 
 func _on_Fade_In_toggled(button_pressed):
-	pass # Replace with function body.
+	fadeIn = button_pressed
+	
+func constructDict():
+	var dict = {}
+	if (source != \"None\"): dict[\"source\"] = source 
+	else: return dict # return the empty dictionary if there's no source
+	if (shake): dict[\"shake\"] = shake
+	if (fadeIn): dict[\"fadeIn\"] = fadeIn
+	if (fadeOut): dict[\"fadeOut\"] = fadeOut
+	return dict
+func updateControls(bg):
+	if (bg.has(\"source\")):
+		source = bg[\"source\"]
+	else:
+		source = \"None\"
+	get_node(\"Shake\").pressed = bg.has(\"shake\")
+	get_node(\"Fade In\").pressed = bg.has(\"fadeIn\")
+	get_node(\"Fade Out\").pressed = bg.has(\"fadeOut\")
+	
+	
+	get_node(\"..\").updateMarker()
 "
 
 [sub_resource type="GDScript" id=6]
@@ -2286,11 +2305,15 @@ __meta__ = {
 }
 
 [node name="FileDialog" type="FileDialog" parent="BG/Open File"]
-margin_right = 216.0
-margin_bottom = 107.0
+margin_left = -45.0
+margin_right = 236.0
+margin_bottom = 251.0
 window_title = "Open a File"
 mode = 0
 access = 2
+__meta__ = {
+"_edit_use_anchors_": false
+}
 
 [connection signal="text_entered" from="Name box/TextEdit" to="Name box" method="_on_TextEdit_text_entered"]
 [connection signal="timeout" from="TextDrawer/cursor/Timer" to="." method="_on_Timer_timeout"]

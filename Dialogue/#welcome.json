@@ -2,13 +2,36 @@
 	"data": {
 		"okay": {
 			"initial": "okay",
-			"pageCount": 0,
+			"pageCount": 1,
 			"okay": {
 				"content": [
 					"wow",
 					{
-						"divert": "",
+						"divert": "okay 0",
 						"previous": "",
+						"options": [
+							"",
+							"",
+							""
+						],
+						"settings": [
+							{
+								"mark": 0,
+								"sound": "01_gruff",
+								"portraits": {
+
+								}
+							}
+						]
+					}
+				]
+			},
+			"okay 0": {
+				"content": [
+					"",
+					{
+						"divert": "",
+						"previous": "okay",
 						"options": [
 							"",
 							"",

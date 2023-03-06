@@ -46,6 +46,7 @@ func _ready():
 			"narrator": get_node(ROOT + "/Box Controls").narrator,
 			"centered": get_node(ROOT + "/Box Controls").centered, 
 			"interrupt": get_node(ROOT + "/Box Controls").interrupt,
+			"background": get_node(ROOT + "/BG").constructDict(),
 			"divert": divert,
 			"previous": previous,
 			"options": ["", "", ""],
@@ -58,6 +59,7 @@ func _ready():
 	varValueCheck("narrator", get_node(ROOT + "/Box Controls").narration, false)
 	varValueCheck("centered", get_node(ROOT + "/Box Controls").centered, false)	
 	varValueCheck("interrupt", get_node(ROOT + "/Box Controls").interrupt, false)
+	varValueCheck("background", get_node(ROOT + "/BG").source, "None")
 	
 	ready = true
 	
@@ -75,7 +77,8 @@ func savePage():
 				"note": get_node(ROOT + "/Note").notes,
 				"narrator": get_node(ROOT + "/Box Controls").narrator,
 				"centered": get_node(ROOT + "/Box Controls").centered, 
-				"interrupt": get_node(ROOT + "/Box Controls").interrupt,
+				"interrupt": get_node(ROOT + "/Box Controls").interrupt,	
+				"background": get_node(ROOT + "/BG").constructDict(),
 				"divert": divert,
 				"previous": previous,
 				"options": [get_node(ROOT + "/Options/Option1").text, 
@@ -96,6 +99,7 @@ func savePage():
 				"narrator": get_node(ROOT + "/Box Controls").narrator,
 				"centered": get_node(ROOT + "/Box Controls").centered, 
 				"interrupt": get_node(ROOT + "/Box Controls").interrupt,
+				"background": get_node(ROOT + "/BG").constructDict(),
 				"divert": divert,
 				"previous": previous,
 				"options": [get_node(ROOT + "/Options/Option1").text, 
@@ -119,6 +123,7 @@ func savePage():
 				"narrator": get_node(ROOT + "/Box Controls").narrator,
 				"centered": get_node(ROOT + "/Box Controls").centered, 
 				"interrupt": get_node(ROOT + "/Box Controls").interrupt,
+				"background": get_node(ROOT + "/BG").constructDict(),
 				"divert": divert,
 				"previous": previous,
 				"options": [get_node(ROOT + "/Options/Option1").text, 
@@ -146,6 +151,7 @@ func savePage():
 				"narrator": get_node(ROOT + "/Box Controls").narrator,
 				"centered": get_node(ROOT + "/Box Controls").centered, 
 				"interrupt": get_node(ROOT + "/Box Controls").interrupt,
+				"background": get_node(ROOT + "/BG").constructDict(),
 				"divert": divert,
 				"previous": previous,
 				"options": [get_node(ROOT + "/Options/Option1").text, 
@@ -173,15 +179,18 @@ func savePage():
 	varValueCheck("narrator", get_node(ROOT + "/Box Controls").narration, false)
 	varValueCheck("centered", get_node(ROOT + "/Box Controls").centered, false)	
 	varValueCheck("interrupt", get_node(ROOT + "/Box Controls").interrupt, false)
-		
+	varValueCheck("background", get_node(ROOT + "/BG").source, "None")
 	optText.clear()
 	
 func varValueCheck(key, value, default):
 	if (value != default):
 		if (key == "narrator"):
 			info["content"][1][key] = get_node(ROOT + "/Box Controls").narrator.duplicate(true)
+		elif (key == "background"):
+			info["content"][1][key] = get_node(ROOT + "/BG").constructDict()
 		else:
 			info["content"][1][key] = value
+			print("key: " + key)
 	else:
 		info["content"][1].erase(key)
 	
