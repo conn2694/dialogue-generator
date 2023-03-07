@@ -7,6 +7,11 @@
 				"content": [
 					"wow",
 					{
+						"background": {
+							"source": "test",
+							"fadeIn": true,
+							"fadeOut": true
+						},
 						"divert": "okay 0",
 						"previous": "",
 						"options": [

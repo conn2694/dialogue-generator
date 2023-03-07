@@ -201,7 +201,24 @@ func _on_Open_File_pressed():
 
 
 func _on_FileDialog_file_selected(path):
-	pass # Replace with function body.
+	var pathArray = path.rsplit(\"/\")
+	# Deconstruct absolute path and rebuild a relativePath
+	var relativeCount = 0; var inBgFolder = false; var relativePath = \"\";
+	for i in pathArray:
+		if (inBgFolder):
+			relativePath += \"/\" + i 
+		if (i == \"bgs\"):
+			inBgFolder = true
+
+	print(relativePath)
+
+	# If it's not embeded somewhere in the backgrounds folder, don't use it
+	if (!inBgFolder):
+		print(\"Couldn't open, make sure the file you're opening is within the backgrounds folder\")
+		return
+	get_node(\"FileName\").text = relativePath.right(relativePath.length() - 11)
+	print(relativePath.right(relativePath.length() - 11))
+	source = relativePath
 
 
 func _on_Shake_toggled(button_pressed):
@@ -230,6 +247,7 @@ func updateControls(bg):
 	get_node(\"Shake\").pressed = bg.has(\"shake\")
 	get_node(\"Fade In\").pressed = bg.has(\"fadeIn\")
 	get_node(\"Fade Out\").pressed = bg.has(\"fadeOut\")
+	get_node(\"FileName\").text = source.right(source.length() - 11)
 	
 	
 	get_node(\"..\").updateMarker()
@@ -2241,7 +2259,7 @@ __meta__ = {
 }
 
 [node name="Label" type="Label" parent="BG"]
-margin_right = 80.0
+margin_right = 79.0
 margin_bottom = 14.0
 text = "Background"
 align = 1
@@ -2311,6 +2329,24 @@ margin_bottom = 251.0
 window_title = "Open a File"
 mode = 0
 access = 2
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="ColorRect" type="ColorRect" parent="BG"]
+margin_top = 15.0
+margin_right = 79.0
+margin_bottom = 28.0
+color = Color( 0, 0, 0, 1 )
+
+[node name="FileName" type="Label" parent="BG"]
+margin_left = 2.0
+margin_top = 15.0
+margin_right = 77.0
+margin_bottom = 28.0
+text = "testing the water"
+align = 1
+percent_visible = -0.0666667
 __meta__ = {
 "_edit_use_anchors_": false
 }

@@ -1130,4 +1130,5 @@ position = Vector2( -80, 80 )
 
 [node name="Character" type="Sprite" parent="CanvasLayer2"]
 position = Vector2( 416, 112 )
+
 [connection signal="timeout" from="CanvasLayer/Label/textScroller" to="CanvasLayer/Label" method="_on_Timer_timeout"]

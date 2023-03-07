@@ -8,9 +8,8 @@
 					"wow",
 					{
 						"background": {
-							"source": "test",
-							"fadeIn": true,
-							"fadeOut": true
+							"source": "/testing folder/test.png",
+							"fadeIn": true
 						},
 						"divert": "okay 0",
 						"previous": "",
