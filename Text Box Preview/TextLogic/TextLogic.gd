@@ -1327,3 +1327,15 @@ func _on_Select_finished():
 		_on_portraitslideoff_timeout()
 
 
+
+# We want to make sure that when a box finishes, we transition from one BG to another, we're mainly concerned with
+# after the fade_in animation is finished because that's the point when we want to continue the text scrolling
+
+# another function we'll need is one for the moment as a box finishes, and there is data for fadeing out on the picture
+# At this moment, the character name card should be slid out, and probably the portraits that need to slide out as well,
+# so this function should probably be called at the end of _on_portraitsslideoff_timeout()
+
+# We also need to consider the situation of a new bg being inserted immediately, instead of in a fade out/fade in
+# transition, we want to make sure that in that instance, everything just goes right away as it is while I'm writing this.
+func _on_BG_Fade_animation_finished(anim_name):
+	pass # Replace with function body.
