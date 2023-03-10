@@ -8,7 +8,7 @@ extends Label
 	#	to take the longest)
 	# * Right now there is no way to make a background blank once it's been selected in the editor,
 	#	make a button to change that. If the bg is blank, we want to keep using the one we're using,
-	#	if it's explicitely NONE though, we want to make sure that any bg image is unloaded.
+	#	if it's explicitely NONE though, we want to make sure that any bg image is unloaded
 
 
 
