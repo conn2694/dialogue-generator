@@ -5,11 +5,13 @@
 			"pageCount": 1,
 			"okay": {
 				"content": [
-					"wow",
+					"wowrtrtrtetsjlfjsoifjweojwero",
 					{
+						"name": "test",
 						"background": {
 							"source": "/testing folder/test.png",
-							"fadeIn": true
+							"fadeIn": true,
+							"fadeOut": true
 						},
 						"divert": "okay 0",
 						"previous": "",
@@ -23,7 +25,12 @@
 								"mark": 0,
 								"sound": "01_gruff",
 								"portraits": {
-
+									"Lt 1": {
+										"character": "Joshua",
+										"face": "j.png",
+										"position": 9,
+										"enterType": "right"
+									}
 								}
 							}
 						]
@@ -32,8 +39,14 @@
 			},
 			"okay 0": {
 				"content": [
-					"",
+					"dfgdfgdfhglkdfjgkdjngldfgjdlfgjdflgjlfdjglfd",
 					{
+						"name": "test",
+						"background": {
+							"source": "/test.png",
+							"fadeIn": true,
+							"fadeOut": true
+						},
 						"divert": "",
 						"previous": "okay",
 						"options": [
@@ -46,7 +59,13 @@
 								"mark": 0,
 								"sound": "01_gruff",
 								"portraits": {
-
+									"Lt 1": {
+										"character": "Joshua",
+										"face": "j.png",
+										"position": 16,
+										"flipped": true,
+										"leaveType": "right"
+									}
 								}
 							}
 						]

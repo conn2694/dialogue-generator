@@ -13,17 +13,18 @@ var jsonTest = {}
 
 # load bg image if we have one
 func _ready():
-	if (get_node("../BG").bg == "None"):
-		return
-		
-	var tex = ImageTexture.new()
-	var image = Image.new()
-	print("path: ", GLOBALS.BG_PATH + "/" + get_node("../BG").bg)
-	var err = image.load(GLOBALS.BG_PATH + "/" + get_node("../BG").bg + ".png")
-	if err != OK:
-		print("didn't work")
-	tex.create_from_image(image)
-	get_node("BG").texture = tex
+	pass
+#	if (get_node("../BG").source == "None"):
+#		return
+#
+#	var tex = ImageTexture.new()
+#	var image = Image.new()
+#	print("path: ", GLOBALS.BG_PATH + "/" + get_node("../BG").bg)
+#	var err = image.load(GLOBALS.BG_PATH + "/" + get_node("../BG").bg + ".png")
+#	if err != OK:
+#		print("didn't work")
+#	tex.create_from_image(image)
+#	get_node("BG").texture = tex
 		
 
 func loadPreview(file, object, page=""):

@@ -10,6 +10,9 @@ func _ready():
 	_on_FileDialog_file_selected(get_node("FileDialog").current_dir + "/welcome.json")
 	currentDirectory = get_node("FileDialog").current_dir
 	currentFile = "welcome"
+	get_node("FileDialog").current_dir = currentDirectory
+	get_node("FileDialog").current_file = currentFile + ".json"
+	get_node("FileDialog").current_path = currentDirectory + "/" + currentFile + ".json"
 
 func initMarker():
 	var markerArray = []

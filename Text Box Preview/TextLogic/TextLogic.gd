@@ -335,6 +335,12 @@ func _ready():
 
 	get_node("Narrator/CanvasLayer/Label").connect("exited", self, "_on_Narration_Exited")
 	get_node("Narrator/CanvasLayer/Label").connect("boxOpened", self, "_on_Narration_opened")
+	
+	if (currDialogue[1].has("background")):
+		get_node("../../CanvasLayer2/Background").texture = load("res://bgs" + currDialogue[1]["background"]["source"])
+		if (currDialogue[1]["background"].has("fadeIn")):
+			get_node("../../CanvasLayer2/Background/Fade").play("in")
+		
 
 	
 
@@ -493,6 +499,9 @@ func _process(delta):
 						visibleText = -1
 						pageText.clear()
 						
+						if (currDialogue[1].has("background")):
+							if (currDialogue[1]["background"].has("fadeOut")):
+								get_node("../../CanvasLayer2/Background/Fade").play("out")
 						if (get_node("../../CanvasLayer2/Portraits").charactersActive(currDialogue[1]["settings"][currentMarker].portraits)):
 							textAni.play("leavingFrameRight")
 						else:
@@ -603,7 +612,9 @@ func _process(delta):
 			else: 
 				visibleText = -1
 				pageText.clear()
-				
+				if (currDialogue[1].has("background")):
+					if (currDialogue[1]["background"].has("fadeOut")):
+						get_node("../../CanvasLayer2/Background/Fade").play("out")
 				if (get_node("../../CanvasLayer2/Portraits").charactersActive(currDialogue[1]["settings"][currentMarker].portraits)):
 					textAni.play("leavingFrameRight")
 				else:
@@ -1206,11 +1217,16 @@ func _on_portraitslideoff_timeout():
 		currDialogue = pageText["data"][dialogueSet][currDialogue[optionChoice + 2]["linkpath"]]["content"]
 	else:
 		currDialogue = pageText["data"][dialogueSet][currDialogue[1]["divert"]]["content"]
+		
 
 	if (currDialogue[0].length() < 1): currDialogue[0] = " "
 	# start with the assumption that we're not needing to carry the previous markers
 	currentMarkers = currDialogue[1]["settings"]
 	
+	# This is the point where we load in the new background image
+	get_node("../../CanvasLayer2/Background").texture = load("res://bgs" + currDialogue[1]["background"]["source"])
+	if (currDialogue[1]["background"].has("fadeIn")):
+		get_node("../../CanvasLayer2/Background/Fade").play("in")
 	
 	var narratorAnimationHappening = false
 	if (currDialogue[1].has("narrator")):
@@ -1302,6 +1318,10 @@ func _on_PromptSound_finished():
 	# if there are, a non 0 value will be returned that indicates how long to wait
 	# before moving to the next box
 	var waitTime = get_node("../../CanvasLayer2/Portraits").getLongestSlideOff(currDialogue[1]["settings"][currentMarker].portraits)
+	if (currDialogue[1].has("background")):
+		if (currDialogue[1]["background"].has("fadeOut")):
+			waitTime = max(waitTime, 0.72) # 1.44 is the lengh of a fade out
+			get_node("../../CanvasLayer2/Background/Fade").play("out")
 	if (waitTime > 0):
 		get_node("portraitslideoff").wait_time = waitTime
 		get_node("portraitslideoff").start()
@@ -1319,6 +1339,10 @@ func _on_Select_finished():
 	# if there are, a non 0 value will be returned that indicates how long to wait
 	# before moving to the next box
 	var waitTime = get_node("../../CanvasLayer2/Portraits").getLongestSlideOff(currDialogue[1]["settings"][currentMarker].portraits)
+	if (currDialogue[1].has("background")):
+		if (currDialogue[1]["background"].has("fadeOut")):
+			waitTime = max(waitTime, 0.72) # 1.44 is the lengh of a fade out
+			get_node("../../CanvasLayer2/Background/Fade").play("out")
 	if (waitTime > 0):
 		get_node("portraitslideoff").wait_time = waitTime
 		get_node("portraitslideoff").start()
