@@ -6,6 +6,9 @@ extends Label
 	#	Then, we use a variable called toFree to bypass the portraitsSlideOff timer, and have it actually free
 	#	the box once the animation has finished for the background fade (we use that because it is guarenteed
 	#	to take the longest)
+	# * Right now there is no way to make a background blank once it's been selected in the editor,
+	#	make a button to change that. If the bg is blank, we want to keep using the one we're using,
+	#	if it's explicitely NONE though, we want to make sure that any bg image is unloaded.
 
 
 
@@ -149,7 +152,8 @@ func _ready():
 			get_node("../../CanvasLayer2/Background/Fade").play("in")
 		else:
 			get_node("../../CanvasLayer2/Background/Fade").play("RESET")
-		
+		if (currDialogue[1]["background"].has("shake")):
+			get_node("../../CanvasLayer2/Background/Shock").play("shake")
 
 	
 
@@ -1033,11 +1037,14 @@ func _on_portraitslideoff_timeout():
 	currentMarkers = currDialogue[1]["settings"]
 	
 	# This is the point where we load in the new background image
-	get_node("../../CanvasLayer2/Background").texture = load("res://bgs" + currDialogue[1]["background"]["source"])
-	if (currDialogue[1]["background"].has("fadeIn")):
-		get_node("../../CanvasLayer2/Background/Fade").play("in")
-	else:
-		get_node("../../CanvasLayer2/Background/Fade").play("RESET")
+	if (currDialogue[1].has("background")):
+		get_node("../../CanvasLayer2/Background").texture = load("res://bgs" + currDialogue[1]["background"]["source"])
+		if (currDialogue[1]["background"].has("fadeIn")):
+			get_node("../../CanvasLayer2/Background/Fade").play("in")
+		else:
+			get_node("../../CanvasLayer2/Background/Fade").play("RESET")
+		if (currDialogue[1]["background"].has("shake")):
+			get_node("../../CanvasLayer2/Background/Shock").play("shake")
 	
 	var narratorAnimationHappening = false
 	if (currDialogue[1].has("narrator")):

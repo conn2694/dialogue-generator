@@ -44,7 +44,7 @@
 						"name": "test",
 						"background": {
 							"source": "/test.png",
-							"fadeIn": true,
+							"shake": true,
 							"fadeOut": true
 						},
 						"divert": "",
