@@ -147,6 +147,8 @@ func _ready():
 		get_node("../../CanvasLayer2/Background").texture = load("res://bgs" + currDialogue[1]["background"]["source"])
 		if (currDialogue[1]["background"].has("fadeIn")):
 			get_node("../../CanvasLayer2/Background/Fade").play("in")
+		else:
+			get_node("../../CanvasLayer2/Background/Fade").play("RESET")
 		
 
 	
@@ -1034,6 +1036,8 @@ func _on_portraitslideoff_timeout():
 	get_node("../../CanvasLayer2/Background").texture = load("res://bgs" + currDialogue[1]["background"]["source"])
 	if (currDialogue[1]["background"].has("fadeIn")):
 		get_node("../../CanvasLayer2/Background/Fade").play("in")
+	else:
+		get_node("../../CanvasLayer2/Background/Fade").play("RESET")
 	
 	var narratorAnimationHappening = false
 	if (currDialogue[1].has("narrator")):
