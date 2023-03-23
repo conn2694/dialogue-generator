@@ -2346,7 +2346,6 @@ margin_right = 77.0
 margin_bottom = 28.0
 text = "testing the water"
 align = 1
-percent_visible = -0.0666667
 __meta__ = {
 "_edit_use_anchors_": false
 }

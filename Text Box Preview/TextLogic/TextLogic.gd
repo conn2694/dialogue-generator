@@ -96,6 +96,7 @@ var narrationDialogueFinished = true
 var currentMarkers = {}
 var optionSelect = false
 var originalText = ""
+var toFree = false
 
 enum NarrationType {WRITE=1, CONTINUE=2, CLEAR=3, CLEARNARR=4}
 
@@ -311,17 +312,19 @@ func _process(delta):
 					else: 
 						visibleText = -1
 						pageText.clear()
+						toFree = true
+						get_node("PromptSound").play()
 						
-						if (currDialogue[1].has("background")):
-							if (currDialogue[1]["background"].has("fadeOut")):
-								get_node("../../CanvasLayer2/Background/Fade").play("out")
-						if (get_node("../../CanvasLayer2/Portraits").charactersActive(currDialogue[1]["settings"][currentMarker].portraits)):
-							textAni.play("leavingFrameRight")
-						else:
-							textAni.play("leavingFrame")
-						
-						if (currDialogue[1].has("narrator")):
-							get_node("Narrator/CanvasLayer/Label").closeBox()
+#						if (currDialogue[1].has("background")):
+#							if (currDialogue[1]["background"].has("fadeOut")):
+#								get_node("../../CanvasLayer2/Background/Fade").play("out")
+#						if (get_node("../../CanvasLayer2/Portraits").charactersActive(currDialogue[1]["settings"][currentMarker].portraits)):
+#							textAni.play("leavingFrameRight")
+#						else:
+#							textAni.play("leavingFrame")
+#
+#						if (currDialogue[1].has("narrator")):
+#							get_node("Narrator/CanvasLayer/Label").closeBox()
 							
 
 
@@ -421,7 +424,7 @@ func _process(delta):
 				# we don't play the sound when interrupting, just go right to the logic
 				_on_PromptSound_finished()
 			
-			# interrupting to end the dialogue
+			# interrupting to end the dialogue, not as applicable of a feature anymore
 			else: 
 				visibleText = -1
 				pageText.clear()
@@ -920,8 +923,8 @@ func leavingFrame():
 		
 		if (textSetting == 0):
 			pass
-		
-		get_node("../../..").queue_free()
+		if (!toFree):
+			get_node("../../..").queue_free()
 
 
 	
@@ -1129,6 +1132,22 @@ func _on_Narration_Exited():
 # it does not care about how long a normal movement is, it just happens when the text is drawn
 func _on_PromptSound_finished():
 	
+
+
+	
+	if (toFree):
+		if (currDialogue[1].has("background")):
+			if (currDialogue[1]["background"].has("fadeOut")):
+				get_node("../../CanvasLayer2/Background/Fade").play("out")
+		if (get_node("../../CanvasLayer2/Portraits").charactersActive(currDialogue[1]["settings"][currentMarker].portraits)):
+			textAni.play("leavingFrameRight")
+		else:
+			textAni.play("leavingFrame")
+						
+		if (currDialogue[1].has("narrator")):
+			get_node("Narrator/CanvasLayer/Label").closeBox()
+		return
+		
 	# first check to see if we need to move any portraits off screen
 	get_node("../../CanvasLayer2/Portraits").checkLeavePortraits(currDialogue[1]["settings"][currentMarker].portraits)
 	
@@ -1170,6 +1189,7 @@ func _on_Select_finished():
 
 
 
+
 # We want to make sure that when a box finishes, we transition from one BG to another, we're mainly concerned with
 # after the fade_in animation is finished because that's the point when we want to continue the text scrolling
 
@@ -1179,5 +1199,6 @@ func _on_Select_finished():
 
 # We also need to consider the situation of a new bg being inserted immediately, instead of in a fade out/fade in
 # transition, we want to make sure that in that instance, everything just goes right away as it is while I'm writing this.
-func _on_BG_Fade_animation_finished(anim_name):
-	pass # Replace with function body.
+func _on_Fade_animation_finished(anim_name):
+	if (toFree):
+		get_node("../../..").queue_free()
