@@ -923,7 +923,15 @@ func leavingFrame():
 		
 		if (textSetting == 0):
 			pass
+			
+		# Free the scene unless we need to wait for a background fade
 		if (!toFree):
+			get_node("../../..").queue_free()
+			
+		if (currDialogue[1].has("background")):
+			if (!currDialogue[1]["background"].has("fadeOut")):
+				get_node("../../..").queue_free()
+		else:
 			get_node("../../..").queue_free()
 
 
