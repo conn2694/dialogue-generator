@@ -1,4 +1,4 @@
-[gd_scene load_steps=96 format=2]
+[gd_scene load_steps=98 format=2]
 
 [ext_resource path="res://main.gd" type="Script" id=1]
 [ext_resource path="res://Text Boxes/textBoxBlackBox.png" type="Texture" id=2]
@@ -89,6 +89,8 @@
 [ext_resource path="res://theme/bg_fade_out_on.png" type="Texture" id=87]
 [ext_resource path="res://theme/file_open_on.png" type="Texture" id=88]
 [ext_resource path="res://theme/file_open.png" type="Texture" id=89]
+[ext_resource path="res://theme/blank_open_on.png" type="Texture" id=90]
+[ext_resource path="res://theme/blank_open.png" type="Texture" id=91]
 
 [sub_resource type="SpriteFrames" id=1]
 animations = [ {
@@ -219,6 +221,7 @@ func _on_FileDialog_file_selected(path):
 	get_node(\"FileName\").text = relativePath.right(relativePath.length() - 11)
 	print(relativePath.right(relativePath.length() - 11))
 	source = relativePath
+	get_node(\"Clear\").visible = true
 
 
 func _on_Shake_toggled(button_pressed):
@@ -233,8 +236,8 @@ func _on_Fade_In_toggled(button_pressed):
 	
 func constructDict():
 	var dict = {}
-	if (source != \"None\"): dict[\"source\"] = source 
-	else: return dict # return the empty dictionary if there's no source
+	if (source != \"\"): dict[\"source\"] = source 
+#	else: return dict # return the empty dictionary if there's no source
 	if (shake): dict[\"shake\"] = shake
 	if (fadeIn): dict[\"fadeIn\"] = fadeIn
 	if (fadeOut): dict[\"fadeOut\"] = fadeOut
@@ -242,8 +245,10 @@ func constructDict():
 func updateControls(bg):
 	if (bg.has(\"source\")):
 		source = bg[\"source\"]
+		get_node(\"Clear\").visible = true
 	else:
-		source = \"None\"
+		source = \"\"
+		get_node(\"Clear\").visible = false
 	get_node(\"Shake\").pressed = bg.has(\"shake\")
 	get_node(\"Fade In\").pressed = bg.has(\"fadeIn\")
 	get_node(\"Fade Out\").pressed = bg.has(\"fadeOut\")
@@ -251,6 +256,19 @@ func updateControls(bg):
 	
 	
 	get_node(\"..\").updateMarker()
+
+
+# Make bg transparent
+func _on_Blank_pressed():
+	source = \"None\"
+	get_node(\"Clear\").visible = true
+	get_node(\"FileName\").text = source
+
+# use the previous background
+func _on_Clear_pressed():
+	source = ''
+	get_node(\"Clear\").visible = false
+	get_node(\"FileName\").text = source
 "
 
 [sub_resource type="GDScript" id=6]
@@ -2312,6 +2330,18 @@ __meta__ = {
 "_edit_use_anchors_": false
 }
 
+[node name="Blank" type="TextureButton" parent="BG"]
+margin_left = 45.0
+margin_top = 30.0
+margin_right = 58.0
+margin_bottom = 43.0
+toggle_mode = true
+texture_normal = ExtResource( 91 )
+texture_pressed = ExtResource( 90 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
 [node name="Open File" type="TextureButton" parent="BG"]
 margin_left = 66.0
 margin_top = 30.0
@@ -2347,6 +2377,17 @@ margin_right = 77.0
 margin_bottom = 28.0
 text = "testing the water"
 align = 1
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Clear" type="TextureButton" parent="BG"]
+margin_left = 66.0
+margin_top = 15.0
+margin_right = 79.0
+margin_bottom = 28.0
+toggle_mode = true
+texture_normal = ExtResource( 28 )
 __meta__ = {
 "_edit_use_anchors_": false
 }
@@ -2480,5 +2521,7 @@ __meta__ = {
 [connection signal="toggled" from="BG/Fade In" to="BG" method="_on_Fade_In_toggled"]
 [connection signal="toggled" from="BG/Fade Out" to="BG" method="_on_Fade_Out_toggled"]
 [connection signal="toggled" from="BG/Shake" to="BG" method="_on_Shake_toggled"]
+[connection signal="pressed" from="BG/Blank" to="BG" method="_on_Blank_pressed"]
 [connection signal="pressed" from="BG/Open File" to="BG" method="_on_Open_File_pressed"]
 [connection signal="file_selected" from="BG/Open File/FileDialog" to="BG" method="_on_FileDialog_file_selected"]
+[connection signal="pressed" from="BG/Clear" to="BG" method="_on_Clear_pressed"]

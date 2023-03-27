@@ -148,7 +148,11 @@ func _ready():
 	get_node("Narrator/CanvasLayer/Label").connect("boxOpened", self, "_on_Narration_opened")
 	
 	if (currDialogue[1].has("background")):
-		get_node("../../CanvasLayer2/Background").texture = load("res://bgs" + currDialogue[1]["background"]["source"])
+		if (currDialogue[1]["background"].has("source")):
+			if (currDialogue[1]["background"]["source"] != "None"):
+				get_node("../../CanvasLayer2/Background").texture = load("res://bgs" + currDialogue[1]["background"]["source"])
+			else:
+				get_node("../../CanvasLayer2/Background").texture = null
 		if (currDialogue[1]["background"].has("fadeIn")):
 			get_node("../../CanvasLayer2/Background/Fade").play("in")
 		else:
@@ -1049,7 +1053,11 @@ func _on_portraitslideoff_timeout():
 	
 	# This is the point where we load in the new background image
 	if (currDialogue[1].has("background")):
-		get_node("../../CanvasLayer2/Background").texture = load("res://bgs" + currDialogue[1]["background"]["source"])
+		if (currDialogue[1]["background"].has("source")):
+			if (currDialogue[1]["background"]["source"] != "None"):
+				get_node("../../CanvasLayer2/Background").texture = load("res://bgs" + currDialogue[1]["background"]["source"])
+			else:
+				get_node("../../CanvasLayer2/Background").texture = null
 		if (currDialogue[1]["background"].has("fadeIn")):
 			get_node("../../CanvasLayer2/Background/Fade").play("in")
 		else:

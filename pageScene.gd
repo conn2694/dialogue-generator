@@ -59,7 +59,7 @@ func _ready():
 	varValueCheck("narrator", get_node(ROOT + "/Box Controls").narration, false)
 	varValueCheck("centered", get_node(ROOT + "/Box Controls").centered, false)	
 	varValueCheck("interrupt", get_node(ROOT + "/Box Controls").interrupt, false)
-	varValueCheck("background", get_node(ROOT + "/BG").source, "None")
+	varValueCheck("background", get_node(ROOT + "/BG").constructDict().empty(), true)
 	
 	ready = true
 	
@@ -179,7 +179,7 @@ func savePage():
 	varValueCheck("narrator", get_node(ROOT + "/Box Controls").narration, false)
 	varValueCheck("centered", get_node(ROOT + "/Box Controls").centered, false)	
 	varValueCheck("interrupt", get_node(ROOT + "/Box Controls").interrupt, false)
-	varValueCheck("background", get_node(ROOT + "/BG").source, "None")
+	varValueCheck("background", get_node(ROOT + "/BG").constructDict().empty(), true)
 	optText.clear()
 	
 func varValueCheck(key, value, default):

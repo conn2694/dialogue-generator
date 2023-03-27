@@ -10,8 +10,7 @@
 						"name": "test",
 						"background": {
 							"source": "/testing folder/test.png",
-							"fadeIn": true,
-							"fadeOut": true
+							"fadeIn": true
 						},
 						"divert": "okay 0",
 						"previous": "",
@@ -43,8 +42,6 @@
 					{
 						"name": "test",
 						"background": {
-							"source": "/test.png",
-							"shake": true,
 							"fadeOut": true
 						},
 						"divert": "",
