@@ -652,10 +652,12 @@ func updateOptionSelect():
 
 
 func displayPrompt(narrator = false):
+	print("prompting")
 	get_node("Prompt").visible = true
 #	get_node("Prompt").position = lastCharLocation
 #	get_node("Prompt").position += Vector2(5, -10)
 	if (narrator):
+
 		get_node("Prompt").global_position = Vector2(336-14, 32-12)
 	else:
 		get_node("Prompt").global_position = Vector2(336-14, 224-12)
@@ -701,8 +703,7 @@ func newText(textFile, textPath, page):
 # This will now be where we check for markers changing, text speed changing, pauses, animation changes
 # etc
 func _on_Timer_timeout():
-	
-
+	print("currentMarker: ", currentMarker)
 	var markerChange = false
 	# for when we want to update the marker, we have to make sure we can skip one
 	# if for instance, we have a 1 character marker but are jumping by 3 characters
@@ -714,15 +715,17 @@ func _on_Timer_timeout():
 		# This accounts for if there's a narration, since it stays at 0 
 		# when narration isn't active, it shouldn't ever go through
 		var narrText = get_node("Narrator/CanvasLayer/Label").visibleText
-		while (currentMarker < currDialogue[1]["settings"].size()-1 && narrText >= currDialogue[1]["settings"][currentMarker+1].mark):
+		while (currentMarker < currDialogue[1]["settings"].size()-1 && narrText >= currDialogue[1]["settings"][currentMarker+1].mark && !currDialogue[1]["narrator"].has("continueNormal")):
 			currentMarker += 1
 			markerChange = true
+			print("changing markers in narr section")
 			
 	# if there is a new marker, this will be overwritten by the pause
 	get_node("textScroller").wait_time = currDialogue[1]["settings"][currentMarker].speed if currDialogue[1]["settings"][currentMarker].has("speed") else 0.01
 	
 	# use this to update all our factors, the sound, the portraits, dimmed or shocked
 	if (markerChange):
+		print("marker changed")
 		# EXIT HERE
 		if (currentMarker < currDialogue[1]["settings"].size()-1):
 			get_node("../../CanvasLayer2/Portraits").checkLeavePortraits(currDialogue[1]["settings"][currentMarker].portraits)
@@ -730,6 +733,7 @@ func _on_Timer_timeout():
 		
 		if (currDialogue[1]["settings"][currentMarker].has("prompt")):
 			prompted = true
+			print("prompting")
 		else:
 			checkDelay() # check to see if we have a delay
 		
@@ -1050,6 +1054,7 @@ func _on_portraitslideoff_timeout():
 	if (currDialogue[0].length() < 1): currDialogue[0] = " "
 	# start with the assumption that we're not needing to carry the previous markers
 	currentMarkers = currDialogue[1]["settings"]
+	print("printing new currMarkers:", currentMarkers)
 	
 	# This is the point where we load in the new background image
 	if (currDialogue[1].has("background")):
@@ -1101,6 +1106,8 @@ func _on_portraitslideoff_timeout():
 			if (currDialogue[1]["narrator"].has("continueNormal")):
 				visibleText = 0
 				holdDialogue = currDialogue[0].c_unescape()
+				print("continuing normal")
+				print("currentMarkers: ", currentMarkers, previousMarkers)
 			else:
 				get_node("Narrator/CanvasLayer/Label").updateText(pageText, currDialogue)
 				narrationActive = true

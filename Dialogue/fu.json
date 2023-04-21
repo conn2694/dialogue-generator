@@ -1,0 +1,76 @@
+{
+	"data": {
+		"trinity": {
+			"initial": "trinity",
+			"pageCount": 2,
+			"trinity": {
+				"content": [
+					"                  Glory be to The Father",
+					{
+						"narrator": {
+
+						},
+						"divert": "trinity 1",
+						"previous": "",
+						"options": [
+							"",
+							"",
+							""
+						],
+						"settings": [
+							{
+								"mark": 0,
+								"sound": "01_gruff",
+								"portraits": {
+
+								}
+							}
+						]
+					}
+				]
+			},
+			"trinity 1": {
+				"content": [
+					"and to the Son                   and to the Holy Spirit",
+					{
+						"narrator": {
+							"continueNormal": true
+						},
+						"divert": "",
+						"previous": "trinity",
+						"options": [
+							"",
+							"",
+							""
+						],
+						"settings": [
+							{
+								"mark": 0,
+								"sound": "01_gruff",
+								"portraits": {
+
+								},
+								"pause": 0.55
+							},
+							{
+								"mark": 14,
+								"sound": "01_gruff",
+								"portraits": {
+
+								},
+								"prompt": true
+							},
+							{
+								"mark": 33,
+								"sound": "01_gruff",
+								"portraits": {
+
+								}
+							}
+						]
+					}
+				]
+			}
+		}
+	}
+}

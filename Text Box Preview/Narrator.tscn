@@ -1084,7 +1084,7 @@ volume_db = -15.0
 mix_target = 2
 
 [node name="CanvasLayer2" type="CanvasLayer" parent="."]
-layer = 3
+layer = 0
 
 [node name="NameBox" type="Sprite" parent="CanvasLayer2"]
 position = Vector2( -65, 185 )
