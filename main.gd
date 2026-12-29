@@ -175,12 +175,7 @@ func _input(event):
 					var pasted = OS.get_clipboard().replace("\r", "")
 					if (pasted != ""):
 						deleteSelection()
-						for i in markerList:
-							if (i["mark"] > currLetter):
-								i["mark"] += pasted.length()
-						currDia = currDia.insert(currLetter, pasted)
-						currLetter += pasted.length()
-						totalLetters += pasted.length()
+						insertText(pasted)
 						updateCurrMarker()
 						get_node("TextDrawer").update_text()
 				# delete everything written and clear all the markers
@@ -223,37 +218,21 @@ func _input(event):
 				deleteSelection()
 			match event.as_text()[4]:
 				"N":
-					currDia = currDia.insert(currLetter, "ñ")
-					currLetter += 1
-					totalLetters += 1
+					insertText("ñ")
 				"A":
-					currDia = currDia.insert(currLetter, "á")
-					currLetter += 1
-					totalLetters += 1
+					insertText("á")
 				"I":
-					currDia = currDia.insert(currLetter, "í")
-					currLetter += 1
-					totalLetters += 1
+					insertText("í")
 				"E":
-					currDia = currDia.insert(currLetter, "é")
-					currLetter += 1
-					totalLetters += 1
+					insertText("é")
 				"O":
-					currDia = currDia.insert(currLetter, "ó")
-					currLetter += 1
-					totalLetters += 1
+					insertText("ó")
 				"U":
-					currDia = currDia.insert(currLetter, "ú")
-					currLetter += 1
-					totalLetters += 1
+					insertText("ú")
 				"S": # for slash (/), which is where the ? symbol is
-					currDia = currDia.insert(currLetter, "¿")
-					currLetter += 1
-					totalLetters += 1
+					insertText("¿")
 				"1":
-					currDia = currDia.insert(currLetter, "¡")
-					currLetter += 1
-					totalLetters += 1
+					insertText("¡")
 			get_node("TextDrawer").update_text()
 					
 		# normal Text
@@ -308,9 +287,7 @@ func _input(event):
 							i["mark"] += 1
 				
 				"Enter":
-					currDia = currDia.insert(currLetter, "\n")
-					currLetter += 1
-					totalLetters += 1
+					insertText("\n")
 				
 				"BackSpace":				
 					if (currLetter > 0):
@@ -492,6 +469,15 @@ func clearSelection():
 func getSelectedText():
 	var start = min(selectStart, currLetter)
 	return currDia.substr(start, max(selectStart, currLetter) - start)
+
+# write text at the cursor, and move the markers after it along with their text
+func insertText(text):
+	for i in markerList:
+		if (i["mark"] > currLetter):
+			i["mark"] += text.length()
+	currDia = currDia.insert(currLetter, text)
+	currLetter += text.length()
+	totalLetters += text.length()
 
 # remove the highlighted text, does nothing if there isn't any
 func deleteSelection():
