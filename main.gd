@@ -17,6 +17,7 @@ var markerList = []
 var markerAdded = false
 var playingPreview = false
 var ctrlPressed = false
+var history = null # undo and redo
 
 
 
@@ -27,6 +28,17 @@ func _ready():
 	chrlen = get_node("TextDrawer").charLen
 	screenHeight = get_viewport_rect().size.y
 	print(screenHeight)
+	
+	# the first file is already loaded by now, so start keeping track of changes
+	history = preload("res://History.gd").new()
+	history.name = "History"
+	add_child(history)
+	resetHistory()
+
+# when we open a different file we don't want to undo into the previous one
+func resetHistory():
+	if (history != null):
+		history.reset()
 
 
 
@@ -162,6 +174,14 @@ func _input(event):
 				"Q":
 					if (playingPreview):
 						triggerPreview()
+				# Undo
+				"Z":
+					if (!playingPreview):
+						history.undo()
+				# Redo
+				"Shift+Z", "Y":
+					if (!playingPreview):
+						history.redo()
 					
 
 				# Insert/Remove marker

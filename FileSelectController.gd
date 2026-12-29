@@ -222,6 +222,7 @@ func _on_CurrentFile_item_selected(index):
 	get_node("../Page").unfocus()
 	get_node("../Page/CurrentPage").text = "pg 1"
 	get_node("../Page").buttonPressed = false
+	get_node("..").resetHistory()
 	
 
 	
@@ -309,3 +310,4 @@ func loadPages(path):
 	get_node("../Page").unfocus()
 	get_node("../Page/CurrentPage").text = "pg 1"
 	get_node("../Page").buttonPressed = false
+	get_node("..").resetHistory()
