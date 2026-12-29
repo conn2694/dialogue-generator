@@ -311,6 +311,7 @@ func deleteBtnCheck(ctrlHeld):
 # When we enter a previous or next box, we want to put all the parameters back where we left them
 func updateControls():
 
+	get_node("..").clearSelection()
 	get_node("..").currDia = currentPage.info["content"][0].c_unescape()
 	get_node("..").currLetter = get_node("..").currDia.length() # put us at the end
 	get_node("..").totalLetters = get_node("..").currDia.length() # important to prevent overflow
@@ -351,6 +352,7 @@ func updateControls():
 # start fresh
 func resetControls():
 
+	get_node("..").clearSelection()
 	get_node("..").currDia = ""
 	get_node("..").currLetter = 0
 	get_node("..").totalLetters = 0

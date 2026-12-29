@@ -85,6 +85,7 @@ func readKey(event):
 	wordStart = false
 	var target = getTypingTarget()
 	if (target == "" or event.control):
+		canMerge = false
 		return
 
 	if (event.scancode in [KEY_BACKSPACE, KEY_DELETE]):
