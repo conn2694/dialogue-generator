@@ -281,9 +281,9 @@ func _input(event):
 					totalLetters += 1
 					
 					for i in markerList:
-						# we normally like the shift forward, but now if it's on the 
+						# we normally like the shift forward, but not if it's the 
 						# initial marker, which should always have a mark of 0
-						if (i["mark"] >= currLetter-1 && currLetter != 1):
+						if (i["mark"] >= currLetter-1 && i["mark"] != 0):
 							i["mark"] += 1
 				
 				"Enter":
