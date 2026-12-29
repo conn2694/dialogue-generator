@@ -548,8 +548,22 @@ func _draw():
 		#	print(i.mark)
 		for i in range(get_node("..").markerList.size()-1):
 			get_node("Markers").get_child(i).position = charLen[get_node("..").markerList[i+1]["mark"]]
+		drawSelection()
 
 	#print(charLen)
+
+# highlight the selected text
+func drawSelection():
+	if (!get_node("..").hasSelection()):
+		return
+	var start = min(get_node("..").selectStart, get_node("..").currLetter)
+	var end = max(get_node("..").selectStart, get_node("..").currLetter)
+	for i in range(start, end):
+		var from = charLen[i]
+		var width = 3 # new lines don't have a width, so show a small one
+		if (charLen[i+1].y == from.y):
+			width = charLen[i+1].x - from.x
+		draw_rect(Rect2(from.x, from.y-10, width, 12), Color(0.4, 0.65, 1, 0.45))
 
 func update_text():
 	currDialogue = get_node("..").currDia

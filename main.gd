@@ -17,6 +17,9 @@ var markerList = []
 var markerAdded = false
 var playingPreview = false
 var ctrlPressed = false
+var history = null # undo and redo
+var selectStart = -1 # where the highlighted text starts, it ends at currLetter. -1 is no highlight
+var selecting = false # if we're dragging the mouse to highlight
 
 
 
@@ -27,6 +30,17 @@ func _ready():
 	chrlen = get_node("TextDrawer").charLen
 	screenHeight = get_viewport_rect().size.y
 	print(screenHeight)
+	
+	# the first file is already loaded by now, so start keeping track of changes
+	history = preload("res://History.gd").new()
+	history.name = "History"
+	add_child(history)
+	resetHistory()
+
+# when we open a different file we don't want to undo into the previous one
+func resetHistory():
+	if (history != null):
+		history.reset()
 
 
 
@@ -58,72 +72,29 @@ func _input(event):
 		!get_node("Portraits").arePortraitButtonsPressed()):
 			textSelected = true
 			unfocus_all()
-			# first line
-			if (event.position.y < 207-224+screenHeight):
-				var notReached = true # for if we click farther then there are any letters
-				var endLineChar = 0 # keeps track of what the last character is so we can jump to it
-				for i in range(chrlen.size()):
-					if (chrlen[i].y == 0): # first line
-						endLineChar = i # update will stop when we end up at a new line
-						# 15 for text offset, 3 for halfway poit of most characters, 18 in total
-						if (chrlen[i].x > event.position.x-18): 
-							notReached = false 
-							# we have found two characters to put the cursor in between
-							# based off of which is a closer aproximation
-							var diffLast = abs(event.position.x - chrlen[i-1].x)
-							var diffCurr = abs(event.position.x - chrlen[i].x)
-
-							if (diffCurr < diffLast):
-								currLetter = i
-							else:
-								currLetter = i-1
-							break # no need to keep going
-					else: # found the new line character, no match
-						break
-
-				if (notReached):
-					currLetter = endLineChar
-			else:
-				var notReached = true
-				var endLineChar = 0
-				for i in range(chrlen.size()):
-					endLineChar = i
-					if (chrlen[i].y == 12):
-						if (chrlen[i].x > event.position.x-18):
-							notReached = false
-							var diffLast = abs(event.position.x - chrlen[i-1].x)
-							var diffCurr = abs(event.position.x - chrlen[i].x)
-
-							if (diffCurr < diffLast):
-								currLetter = i
-							else:
-								currLetter = i-1
-							break
-
-				if (notReached):
-					currLetter = endLineChar
-					
-			# find out what marker we're inside
-			var found = false
-			for i in range(markerList.size()):
-				if (markerList[i]["mark"] > currLetter):
-					currMarker = i-1
-					updateControls()
-					found = true
-					break
-			# the last marker, the situation where the currLetter is bigger than all "mark"s
-			if (!found):
-					currMarker = markerList.size()-1
-					updateControls()
-
-
-			
+			var shiftFrom = selectStart if hasSelection() else currLetter
+			currLetter = getLetterAt(event.position)
+			# holding shift highlights from where the cursor was up to the click
+			selectStart = shiftFrom if event.shift else currLetter
+			selecting = true
+			updateCurrMarker()
 			get_node("TextDrawer").update_text()
 		# Getting rid of editable text
 		else:
 			textSelected = false
+			clearSelection()
 			get_node("TextDrawer/cursor").stop()
 			get_node("TextDrawer/cursor").frame = 1
+	elif (event is InputEventMouseButton and event.button_index == BUTTON_LEFT):
+		selecting = false
+	
+	# dragging the mouse to highlight text
+	if (event is InputEventMouseMotion and selecting):
+		var letter = getLetterAt(event.position)
+		if (letter != currLetter):
+			currLetter = letter
+			updateCurrMarker()
+			get_node("TextDrawer").update_text()
 			
 	if (event is InputEventKey and event.pressed):
 		# controls like copying and clearing
@@ -162,6 +133,14 @@ func _input(event):
 				"Q":
 					if (playingPreview):
 						triggerPreview()
+				# Undo
+				"Z":
+					if (!playingPreview):
+						history.undo()
+				# Redo
+				"Shift+Z", "Y":
+					if (!playingPreview):
+						history.redo()
 					
 
 				# Insert/Remove marker
@@ -172,16 +151,33 @@ func _input(event):
 		if (event.control):
 
 			match event.as_text().substr(8):
-				# Copy all the text to the clipboard
+				# Copy the highlighted text, or all of it if there's nothing highlighted
 				"C":
-					OS.set_clipboard(currDia)
+					OS.set_clipboard(getSelectedText() if hasSelection() else currDia)
 				
-				# paste from clipboard
-				"V":
-					currDia = currDia.insert(currLetter, OS.get_clipboard())
-					currLetter += OS.get_clipboard().length()
-					totalLetters += OS.get_clipboard().length()
+				# cut the highlighted text
+				"X":
+					if (hasSelection()):
+						OS.set_clipboard(getSelectedText())
+						deleteSelection()
+						get_node("TextDrawer").update_text()
+				
+				# highlight everything
+				"A":
+					selectStart = 0
+					currLetter = totalLetters
+					updateCurrMarker()
 					get_node("TextDrawer").update_text()
+				
+				# paste from clipboard, replaces the highlighted text
+				"V":
+					# windows adds an extra character to new lines
+					var pasted = OS.get_clipboard().replace("\r", "")
+					if (pasted != ""):
+						deleteSelection()
+						insertText(pasted)
+						updateCurrMarker()
+						get_node("TextDrawer").update_text()
 				# delete everything written and clear all the markers
 				#"Q":
 				#	clearMarkers()
@@ -217,44 +213,59 @@ func _input(event):
 
 		# for spanish characters
 		elif (event.alt):
+			var altText = event.as_text()
+			if (altText.length() > 4 and altText[4] in ["N", "A", "I", "E", "O", "U", "S", "1"]):
+				deleteSelection()
 			match event.as_text()[4]:
 				"N":
-					currDia = currDia.insert(currLetter, "ñ")
-					currLetter += 1
-					totalLetters += 1
+					insertText("ñ")
 				"A":
-					currDia = currDia.insert(currLetter, "á")
-					currLetter += 1
-					totalLetters += 1
+					insertText("á")
 				"I":
-					currDia = currDia.insert(currLetter, "í")
-					currLetter += 1
-					totalLetters += 1
+					insertText("í")
 				"E":
-					currDia = currDia.insert(currLetter, "é")
-					currLetter += 1
-					totalLetters += 1
+					insertText("é")
 				"O":
-					currDia = currDia.insert(currLetter, "ó")
-					currLetter += 1
-					totalLetters += 1
+					insertText("ó")
 				"U":
-					currDia = currDia.insert(currLetter, "ú")
-					currLetter += 1
-					totalLetters += 1
+					insertText("ú")
 				"S": # for slash (/), which is where the ? symbol is
-					currDia = currDia.insert(currLetter, "¿")
-					currLetter += 1
-					totalLetters += 1
+					insertText("¿")
 				"1":
-					currDia = currDia.insert(currLetter, "¡")
-					currLetter += 1
-					totalLetters += 1
+					insertText("¡")
 			get_node("TextDrawer").update_text()
 					
 		# normal Text
 		else:
-			match event.as_text():
+			var keyText = event.as_text()
+			var hadSelection = hasSelection()
+			var selectionEdges = [min(selectStart, currLetter), max(selectStart, currLetter)]
+			
+			if (event.scancode in [KEY_LEFT, KEY_RIGHT, KEY_UP, KEY_DOWN]):
+				# with shift the cursor moves the same way, but it highlights
+				if (event.shift):
+					keyText = keyText.replace("Shift+", "")
+					if (!hadSelection):
+						selectStart = currLetter
+				else:
+					clearSelection()
+					# leave the cursor at the side of the highlight we're moving to
+					if (hadSelection and keyText in ["Left", "Right"]):
+						currLetter = selectionEdges[0] if keyText == "Left" else selectionEdges[1]
+						updateCurrMarker()
+						keyText = ""
+			# writing replaces the highlighted text, and erasing only removes it
+			elif (hadSelection):
+				if (event.scancode in [KEY_BACKSPACE, KEY_DELETE]):
+					deleteSelection()
+					keyText = ""
+				elif (keyText in ["Space", "Enter"] or (event.unicode >= 33 && event.unicode <= 127)):
+					deleteSelection()
+			
+			match keyText:
+				# already taken care of
+				"":
+					pass
 			
 				"Shift":
 					pass
@@ -270,15 +281,13 @@ func _input(event):
 					totalLetters += 1
 					
 					for i in markerList:
-						# we normally like the shift forward, but now if it's on the 
+						# we normally like the shift forward, but not if it's the 
 						# initial marker, which should always have a mark of 0
-						if (i["mark"] >= currLetter-1 && currLetter != 1):
+						if (i["mark"] >= currLetter-1 && i["mark"] != 0):
 							i["mark"] += 1
 				
 				"Enter":
-					currDia = currDia.insert(currLetter, "\n")
-					currLetter += 1
-					totalLetters += 1
+					insertText("\n")
 				
 				"BackSpace":				
 					if (currLetter > 0):
@@ -419,6 +428,82 @@ func _input(event):
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 #func _process(delta):
 #	pass
+
+# Get the closest spot in the text to a position on the screen
+func getLetterAt(pos):
+	# there are only two lines to choose from
+	var line = 0 if pos.y < 207-224+screenHeight else 12
+	var endLineChar = 0 # keeps track of what the last character is so we can jump to it
+	for i in range(chrlen.size()):
+		if (line == 0 and chrlen[i].y != 0): # found the new line character, no match
+			break
+		endLineChar = i
+		# 15 for text offset, 3 for halfway point of most characters, 18 in total
+		if (chrlen[i].y == line and chrlen[i].x > pos.x-18):
+			# before the first character of the line
+			if (i == 0 or chrlen[i-1].y != line):
+				return i
+			# we have found two characters to put the cursor in between
+			# based off of which is a closer aproximation
+			var diffLast = abs(pos.x - chrlen[i-1].x)
+			var diffCurr = abs(pos.x - chrlen[i].x)
+			return i if diffCurr < diffLast else i-1
+	return endLineChar
+
+# find out what marker we're inside
+func updateCurrMarker():
+	currMarker = markerList.size()-1
+	for i in range(markerList.size()):
+		if (markerList[i]["mark"] > currLetter):
+			currMarker = i-1
+			break
+	updateControls()
+
+func hasSelection():
+	return selectStart != -1 and selectStart != currLetter
+
+func clearSelection():
+	selectStart = -1
+	get_node("TextDrawer").update()
+
+func getSelectedText():
+	var start = min(selectStart, currLetter)
+	return currDia.substr(start, max(selectStart, currLetter) - start)
+
+# write text at the cursor, and move the markers after it along with their text
+func insertText(text):
+	for i in markerList:
+		if (i["mark"] > currLetter):
+			i["mark"] += text.length()
+	currDia = currDia.insert(currLetter, text)
+	currLetter += text.length()
+	totalLetters += text.length()
+
+# remove the highlighted text, does nothing if there isn't any
+func deleteSelection():
+	if (!hasSelection()):
+		clearSelection()
+		return
+	var start = int(min(selectStart, currLetter))
+	var end = int(max(selectStart, currLetter))
+	currDia.erase(start, end-start)
+	currLetter = start
+	totalLetters -= end-start
+	clearSelection()
+	
+	for i in markerList:
+		if (i["mark"] >= end):
+			i["mark"] -= end-start
+		elif (i["mark"] > start):
+			i["mark"] = start
+	# markers that ended up in the same spot, keep the last one like backspace does
+	for i in range(markerList.size()-1, 0, -1):
+		if (markerList[i]["mark"] == markerList[i-1]["mark"]):
+			markerList.remove(i-1)
+			# free a sprite
+			var sprites = get_node("TextDrawer/Markers")
+			sprites.get_child(sprites.get_child_count()-1).free()
+	updateCurrMarker()
 
 # we only play the blinking on the cursor after enough inactivity
 func _on_Timer_timeout():
